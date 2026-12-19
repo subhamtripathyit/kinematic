@@ -60,13 +60,15 @@ The app is mobile-first in spirit but uses `max-width` queries in practice:
 
 | Breakpoint | Where it is used | Effect |
 |---|---|---|
-| `600px` | `variables.css` and most screen modules | Tighter spacing tokens and single-column layouts |
-| `480px`, `520px` | Setup and App shell | Compact header and form layout |
+| `600px` | `variables.css` and most screen modules (Picker, History, Summary, Routines, Routine runner, Workout, Body) | Tighter spacing tokens and single-column layouts |
+| `560px` | Form demo | Stacked demo layout |
+| `520px` | Setup screen, Body screen | Compact form layout |
+| `480px` | App shell (header, language switch), Login screen | Compact header and login layout |
 | `640px` | Routine editor | Stacked editor fields |
 | `900px` | Workout screen | Camera and tips stack above the controls |
 
 Other rules:
-- `@media (pointer: coarse)`: buttons get a minimum height of `44px` on touch screens (`global.css`).
+- `@media (pointer: coarse)`: touch-screen sizing in several modules (App shell, Body, camera picker, progress overview). The shared button minimum height of `44px` is in `global.css`.
 - `@media (prefers-reduced-motion: reduce)`: animations are turned off (Workout screen).
 - `@media print`: only the `.print-area` is printed (Download PDF).
 
@@ -79,13 +81,14 @@ Other rules:
 
 ### Toggles (segmented controls)
 A row of options where one is active. Used for camera choice, start mode, countdown length, language and units.
-- Container: `.toggle` (pill shape, `--surface` background).
+- Container: `.toggle` in `CameraPicker.module.css` (pill shape, `--surface-2` background, `--border` outline). Other toggles (the checkbox rows in `SetupScreen.module.css`) use a separate row layout.
 - Option: transparent, `--text-muted`, rounded pill.
 - Active option: `--surface-2` (language) or `--primary` (units). These use `!important` to beat the base button style; keep this exception if you change them.
 
 ### Cards and panels
-- Standard card: `--surface` background, `1px` `--border`, `--radius`, `--gap-lg` padding.
-- Body screen cards use the same pattern in `Body.module.css`.
+- Most screens define their own `.card` in their module file (12 modules). They are similar, usually `--surface` background, `1px` `--border`, `--radius`, but the padding and widths differ.
+- A shared card class would make a redesign easier. This is listed in the cleanup items.
+- `Body.module.css` defines `.card` twice (see section 7).
 
 ### Feedback text
 `FeedbackText.module.css` has three boxes that match the feedback levels: `.good`, `.warn`, `.info`, plus `.empty`. Colours come from the matching tokens.
