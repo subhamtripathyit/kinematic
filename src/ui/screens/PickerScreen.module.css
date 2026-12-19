@@ -147,7 +147,7 @@
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--warn);
-  background: rgba(251, 191, 36, 0.1);
+  background: var(--warn-soft);
   color: var(--text);
   cursor: pointer;
 }

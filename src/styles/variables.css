@@ -1,33 +1,48 @@
-/* All colours and sizes live here. Change the look of the whole app from this file. */
+/* All colours and sizes live here. Change the look of the whole app from this file.
+   Design: dark graphite surfaces, one lime accent, quiet borders, few effects.
+   See docs/DESIGN.md. */
 :root {
-  --bg: #0f1115;
-  --surface: #181b22;
-  --surface-2: #20242d;
-  --border: #2a2f3a;
-  --text: #e8eaf0;
-  --text-muted: #9aa3b2;
+  /* Surfaces */
+  --bg: #0b0d10;
+  --surface: #13161b;
+  --surface-2: #1b1f26;
+  --border: #242932;
 
-  --primary: #38bdf8;
-  --primary-text: #06202c;
-  --good: #4ade80;
-  --warn: #fbbf24;
-  --info: #93c5fd;
+  /* Text */
+  --text: #eef1f5;
+  --text-muted: #8a93a3;
 
-  --radius: 12px;
+  /* Accent (buttons, selection, highlights) */
+  --primary: #c8f560;
+  --primary-text: #0b0d10;
+  --primary-soft: rgba(200, 245, 96, 0.12);
+  --focus: rgba(200, 245, 96, 0.5);
+
+  /* Feedback */
+  --good: #3ddc97;
+  --good-soft: rgba(61, 220, 151, 0.12);
+  --warn: #f5b546;
+  --warn-soft: rgba(245, 181, 70, 0.12);
+  --info: #7cb8ff;
+
+  /* Shape and spacing */
+  --radius: 14px;
+  --radius-sm: 10px;
   --gap: 16px;
   --gap-lg: 24px;
   --panel-width: 340px;
-  --max-width: 1400px;
-
+  --max-width: 1200px;
   --page-pad: 24px;
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type */
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* Phones: tighter spacing so content fits. */
 @media (max-width: 600px) {
   :root {
     --gap: 12px;
-    --gap-lg: 16px;
-    --page-pad: 12px;
+    --gap-lg: 18px;
+    --page-pad: 16px;
   }
 }

@@ -13,7 +13,7 @@
 }
 
 .pb {
-  background: rgba(251, 191, 36, 0.15);
+  background: var(--warn-soft);
   color: var(--warn);
   border: 1px solid var(--warn);
 }
@@ -26,7 +26,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  background: rgba(74, 222, 128, 0.1);
+  background: var(--good-soft);
   border: 1px solid var(--good);
 }
 

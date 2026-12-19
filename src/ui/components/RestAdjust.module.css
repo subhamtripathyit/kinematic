@@ -18,5 +18,5 @@
 }
 
 .button:hover {
-  background: rgba(127, 127, 127, 0.15);
+  background: var(--surface-2);
 }

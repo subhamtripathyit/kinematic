@@ -263,7 +263,7 @@
   font-weight: 800;
   line-height: 1;
   color: #fff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  text-shadow: none;
   animation: countPop 0.9s ease-out;
 }
 

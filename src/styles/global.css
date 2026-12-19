@@ -31,10 +31,22 @@ select {
 /* Shared buttons used across screens */
 .btn-primary,
 .btn-secondary {
-  padding: 12px 16px;
-  border-radius: var(--radius);
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
   font-weight: 600;
+  letter-spacing: -0.005em;
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+/* Keyboard focus: a clear ring for every control. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .btn-primary {
