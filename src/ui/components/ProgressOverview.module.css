@@ -101,11 +101,11 @@
 }
 
 .cell[data-level='1'] {
-  background: color-mix(in srgb, var(--good) 40%, transparent);
+  background: rgba(74, 222, 128, 0.4);
 }
 
 .cell[data-level='2'] {
-  background: color-mix(in srgb, var(--good) 70%, transparent);
+  background: rgba(74, 222, 128, 0.7);
 }
 
 .cell[data-level='3'] {
@@ -135,7 +135,7 @@
 .earned {
   opacity: 1;
   border: 1px solid var(--good);
-  background: var(--good-soft);
+  background: rgba(74, 222, 128, 0.08);
 }
 
 .badgeIcon {
