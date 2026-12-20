@@ -26,6 +26,7 @@ export function computeBadges(history: SessionSummary[]): Badge[] {
   const categories = new Set(history.map((h) => categoryOf.get(h.exerciseId)).filter(Boolean));
   const allCategories = new Set(EXERCISES.map((e) => e.category)).size;
 
+  // Pair each milestone description with its earned status.
   const badge = (id: string, name: string, description: string, earned: boolean): Badge => ({ id, name, description, earned });
   return [
     badge('first-workout', 'First workout', 'Finish your first workout', history.length > 0),

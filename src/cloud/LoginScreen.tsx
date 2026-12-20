@@ -4,6 +4,7 @@ import { LANGS, getLang, setLang, t, type Lang } from '../i18n';
 import { loadSettings, saveSettings } from '../state/settings';
 import styles from './LoginScreen.module.css';
 
+/** Show the account form, including progress and any authentication errors. */
 export function LoginScreen({ client }: { client: SupabaseClient }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -12,12 +13,14 @@ export function LoginScreen({ client }: { client: SupabaseClient }) {
   const [error, setError] = useState<string | null>(null);
   const [lang, setLangState] = useState<Lang>(getLang());
 
+  // Change the language used by the login form.
   const switchLang = (l: Lang) => {
     setLang(l);
     saveSettings({ ...loadSettings(), language: l });
     setLangState(l);
   };
 
+  // Send the selected account action to Supabase and show the result.
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true);

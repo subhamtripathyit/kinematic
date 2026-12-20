@@ -14,9 +14,11 @@ export interface PoseEngine {
   close(): void;
 }
 
+/** Set up pose detection and expose frame processing and cleanup to the workout loop. */
 export async function createPoseEngine(): Promise<PoseEngine> {
   const vision = await FilesetResolver.forVisionTasks(WASM_URL);
 
+  // Create the MediaPipe detector with the requested processing backend.
   const create = (delegate: 'GPU' | 'CPU') =>
     PoseLandmarker.createFromOptions(vision, {
       baseOptions: { modelAssetPath: MODEL_URL, delegate },
@@ -37,6 +39,7 @@ export async function createPoseEngine(): Promise<PoseEngine> {
   let lastTimestamp = -1;
 
   return {
+    // Turn a video frame into pose data for the exercise analyzer.
     detect(video, timestamp) {
       // MediaPipe needs strictly increasing timestamps.
       const ts = Math.max(timestamp, lastTimestamp + 1);
@@ -46,6 +49,7 @@ export async function createPoseEngine(): Promise<PoseEngine> {
       if (!landmarks || landmarks.length === 0) return null;
       return { landmarks, timestamp: ts, aspect: video.videoWidth / video.videoHeight };
     },
+    // Release the underlying pose detector.
     close() {
       landmarker.close();
     },

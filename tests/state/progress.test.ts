@@ -3,6 +3,7 @@ import { currentStreak, dayKey, heatmap, longestStreak, workoutsThisWeek } from 
 import { computeBadges, newlyEarned } from '../../src/state/badges';
 import type { SessionSummary } from '../../src/state/session';
 
+/** Create a session on a chosen day with optional overrides for each test. */
 const day = (y: number, m: number, d: number, extra: Partial<SessionSummary> = {}): SessionSummary => ({
   id: `${y}-${m}-${d}-${Math.random()}`,
   date: new Date(y, m - 1, d, 18, 0).toISOString(),

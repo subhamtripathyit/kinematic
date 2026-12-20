@@ -18,6 +18,7 @@ interface Props {
   onWeeklyGoalChange: (goal: number) => void;
 }
 
+/** Trigger a browser download for exported workout data. */
 function download(filename: string, text: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement('a');
@@ -29,6 +30,7 @@ function download(filename: string, text: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Build the date used in export filenames. */
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** Past workouts, progress chart, personal bests and backup, all saved in this browser. */
@@ -59,9 +61,11 @@ export function HistoryScreen({ onStart, onImported, weeklyGoal, onWeeklyGoalCha
   const chartPoints: ChartPoint[] = chartSessions
     .map((h) => ({ date: h.date, value: metricValue(h, metric) }))
     .filter((p): p is ChartPoint => p.value !== null);
+  // Display the exercise result in reps or time.
   const formatValue = (v: number) =>
     metric === 'score' ? String(Math.round(v)) : chartIsHold ? formatDuration(v / 1000) : String(Math.round(v));
 
+  // Read a selected backup file and report the import result.
   const onImportFile = async (file: File) => {
     try {
       const { sessionsAdded, routinesAdded, weighInsAdded } = importBackup(await file.text());

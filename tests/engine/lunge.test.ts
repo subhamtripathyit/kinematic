@@ -6,7 +6,9 @@ import type { Landmark } from '../../src/engine/types';
 type P = { x: number; y: number };
 type Leg = { hip: P; knee: P; ankle: P };
 
+/** Interpolate one joint between two positions. */
 const lerp = (a: P, b: P, t: number): P => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+/** Move the hip, knee and ankle together between two leg poses. */
 const lerpLeg = (a: Leg, b: Leg, t: number): Leg => ({
   hip: lerp(a.hip, b.hip, t),
   knee: lerp(a.knee, b.knee, t),
@@ -23,6 +25,7 @@ function pose(left: Leg, right: Leg): Landmark[] {
   const lms: Landmark[] = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.3, z: 0, visibility: 0.9 }));
   lms[11] = { x: 0.5, y: left.hip.y - 0.3, z: 0, visibility: 0.9 };
   lms[12] = { x: 0.51, y: left.hip.y - 0.3, z: 0, visibility: 0.6 };
+  // Insert a leg into the frame at the supplied landmark indices.
   const put = (leg: Leg, [h, k, a]: number[], visibility: number) => {
     lms[h] = { ...leg.hip, z: 0, visibility };
     lms[k] = { ...leg.knee, z: 0, visibility };
@@ -43,6 +46,7 @@ describe('lunge left/right', () => {
   it('credits every rep to the right leg, even with the far leg in front and a few swapped frames', () => {
     const analyzer = createAnalyzerFromDefinition(lunge);
     let ts = 0;
+    // Simulate one lunge with optional frames where the tracked sides swap.
     const rep = (side: 'left' | 'right', swapFrames: number[] = []) => {
       const down = Array.from({ length: 20 }, (_, i) => i / 19);
       const steps = [...down, ...Array(10).fill(1), ...down.map((t) => 1 - t), ...Array(10).fill(0)];

@@ -2,6 +2,7 @@ import type { CameraFacing } from '../../engine/camera';
 import { t } from '../../i18n';
 import styles from './CameraPicker.module.css';
 
+/** Check for touch support when choosing camera controls. */
 const isTouchDevice = () => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
 
 /** Front / back camera choice, plus framing tips for phones. */

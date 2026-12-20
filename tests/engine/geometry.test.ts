@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { angleAt, elevationDeg, isVisible } from '../../src/engine/geometry';
 
+/** Create a test point for the geometry calculations. */
 const p = (x: number, y: number, visibility = 1) => ({ x, y, z: 0, visibility });
 
 describe('angleAt', () => {

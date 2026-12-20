@@ -72,7 +72,9 @@ const SHIN_TILT = 20;
 export function frontLeg(lms: Landmark[], aspect: number): Side | null {
   const ids = [...Object.values(LEGS.left), ...Object.values(LEGS.right)];
   if (!isVisible(lms, ids, FAR_LEG_VISIBILITY)) return null;
+  // Measure distance between two joints in the video frame.
   const dist = (a: Landmark, b: Landmark) => Math.hypot((a.x - b.x) * aspect, a.y - b.y);
+  // Estimate leg length from its upper and lower segments.
   const legLength = (s: Side) => {
     const l = LEGS[s];
     return dist(lms[l.hip], lms[l.knee]) + dist(lms[l.knee], lms[l.ankle]);
@@ -82,6 +84,7 @@ export function frontLeg(lms: Landmark[], aspect: number): Side | null {
 
   // + means the left knee is lower / the left shin leans more, i.e. left looks like the BACK leg
   const kneeDrop = (lms[LEGS.left.knee].y - lms[LEGS.right.knee].y) / len;
+  // Measure how far the shin tilts away from vertical.
   const shinLean = (s: Side) => leanFromVerticalDeg(lms[LEGS[s].ankle], lms[LEGS[s].knee], aspect);
   const shinDiff = shinLean('left') - shinLean('right');
 

@@ -4,6 +4,7 @@ import type { Landmark } from '../types';
 
 const BOTH_SIDES = [sideJoints('left'), sideJoints('right')];
 
+/** Combine measurements from visible sides, falling back to the selected side. */
 function overSides(
   lms: Landmark[],
   needed: (keyof Joints)[],
@@ -32,6 +33,7 @@ export function minOverSides(
   return overSides(lms, needed, fn, fallback, (v) => Math.min(...v), minVisibility);
 }
 
+/** Choose the larger measurement across usable sides. */
 export function maxOverSides(lms: Landmark[], needed: (keyof Joints)[], fn: (j: Joints) => number, fallback: Joints): number {
   return overSides(lms, needed, fn, fallback, (v) => Math.max(...v));
 }
@@ -76,6 +78,7 @@ export function heelLifted(lms: Landmark[], j: Joints, aspect: number): boolean 
 // ---------- Body position checks (is the person in the exercise's position at all?) ----------
 // Each returns true when a needed point isn't visible: then we can't tell, so we don't block counting.
 
+/** Correct horizontal distance for the video aspect ratio before measuring length. */
 const dist = (a: Landmark, b: Landmark, aspect: number) => Math.hypot((a.x - b.x) * aspect, a.y - b.y);
 
 /** Torso angle from the floor: ~0° lying flat, ~90° standing or sitting tall. */
@@ -114,6 +117,7 @@ export function hanging(lms: Landmark[], j: Joints): boolean {
  * which used to count reps nobody did.
  */
 export function minOverTrustedSides(lms: Landmark[], needed: (keyof Joints)[], fn: (j: Joints) => number, fallback: Joints): number {
+  // Average visibility over just the joints this measurement needs.
   const vis = (j: Joints) => needed.reduce((sum, k) => sum + (lms[j[k]]?.visibility ?? 0), 0) / needed.length;
   const [l, r] = BOTH_SIDES;
   const near = vis(l) >= vis(r) ? l : r;

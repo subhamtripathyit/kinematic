@@ -33,6 +33,7 @@ export function FormDemo({ exerciseId, speakOnOpen }: Props) {
     }
     let id = 0;
     const start = performance.now();
+    // Advance the demonstration to the current animation time and draw its pose.
     const tick = (now: number) => {
       const phase = ((now - start) % demo.periodMs) / demo.periodMs;
       setProgress((1 - Math.cos(phase * 2 * Math.PI)) / 2);

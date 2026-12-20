@@ -15,6 +15,7 @@ interface Props {
 
 const PAD = { top: 16, right: 12, bottom: 40, left: 44 };
 const DAY = 86_400_000;
+/** Shorten dates for axis labels. */
 const short = (t: number) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 
 /** Weight over time: dots for weigh-ins, a smooth 7-day trend line, and a dashed goal line. */
@@ -52,7 +53,9 @@ export function WeightChart({ entries, goalKg, unit, workoutDays, rangeDays }: P
 
   const innerW = W - PAD.left - PAD.right;
   const innerH = H - PAD.top - PAD.bottom;
+  // Space entries according to time elapsed between weigh-ins.
   const x = (t: number) => PAD.left + ((t - t0) / (t1 - t0)) * innerW;
+  // Invert the vertical scale so heavier weights appear higher.
   const y = (v: number) => PAD.top + innerH - ((v - lo) / (hi - lo)) * innerH;
   const trendLine = trend.map((e) => `${x(parseDay(e.date).getTime())},${y(toDisplay(e.weightKg, unit))}`).join(' ');
   const ticks = [lo, (lo + hi) / 2, hi];

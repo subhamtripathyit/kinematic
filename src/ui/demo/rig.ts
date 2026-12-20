@@ -51,6 +51,7 @@ export interface Skeleton {
 
 export const HEAD_R = 9;
 const LEN = { torso: 50, thigh: 42, shin: 42, upperArm: 30, forearm: 28, neck: 13 };
+/** Convert demo angles from degrees to radians for trigonometry. */
 const rad = (d: number) => (d * Math.PI) / 180;
 /** Go `len` from `from` in direction `angle` (0 = down, + = forward/right). */
 const go = (from: Pt, len: number, angle: number, sideSign = 1): Pt => ({
@@ -58,6 +59,7 @@ const go = (from: Pt, len: number, angle: number, sideSign = 1): Pt => ({
   y: from.y + len * Math.cos(rad(angle)),
 });
 
+/** Build joint positions for a side-facing figure. */
 function buildSide(p: SidePose): Skeleton {
   const hip = { x: 0, y: 0 };
   const shoulder = { x: LEN.torso * Math.sin(rad(p.torso)), y: -LEN.torso * Math.cos(rad(p.torso)) };
@@ -88,6 +90,7 @@ function buildSide(p: SidePose): Skeleton {
   };
 }
 
+/** Build joint positions for a front-facing figure. */
 function buildFront(p: FrontPose): Skeleton {
   const sL = { x: -15, y: -50 };
   const sR = { x: 15, y: -50 };
@@ -134,6 +137,7 @@ function buildFront(p: FrontPose): Skeleton {
   };
 }
 
+/** Turn the requested pose into a skeleton for the demo renderer. */
 export function buildSkeleton(p: Pose): Skeleton {
   return p.kind === 'side' ? buildSide(p) : buildFront(p);
 }

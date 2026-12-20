@@ -22,10 +22,12 @@ export interface Routine {
   equipment?: 'bodyweight' | 'gym';
 }
 
+/** Build a routine step with a rep target per set. */
 const reps = (exerciseId: string, sets: number, target: number, restSec = 60): RoutineStep => ({
   exerciseId,
   plan: { mode: 'plan', sets, target, restSec },
 });
+/** Build a routine step with a timed target per set. */
 const hold = (exerciseId: string, sets: number, seconds: number, restSec = 45): RoutineStep => ({
   exerciseId,
   plan: { mode: 'plan', sets, target: seconds, restSec },
@@ -201,6 +203,7 @@ export function suitsLevel(routine: Routine, level: Level): boolean {
 
 const KEY = 'kinematic.routines.v1';
 
+/** Read user-created routines from browser storage. */
 export function loadCustomRoutines(): Routine[] {
   try {
     const raw = localStorage.getItem(KEY);
@@ -212,6 +215,7 @@ export function loadCustomRoutines(): Routine[] {
   }
 }
 
+/** Persist the user’s custom routine list. */
 export function saveCustomRoutines(routines: Routine[]): boolean {
   try {
     localStorage.setItem(KEY, JSON.stringify(routines.filter((r) => !r.builtIn)));
@@ -221,6 +225,7 @@ export function saveCustomRoutines(routines: Routine[]): boolean {
   }
 }
 
+/** Check the structure of a routine and its steps before accepting it. */
 export function isValidRoutine(r: unknown): r is Routine {
   const x = r as Routine;
   return (
@@ -233,6 +238,7 @@ export function isValidRoutine(r: unknown): r is Routine {
   );
 }
 
+/** Generate an identifier for a newly created routine. */
 export function newRoutineId(): string {
   return `routine-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 }

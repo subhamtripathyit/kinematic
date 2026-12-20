@@ -10,6 +10,7 @@ export function useWidth<T extends HTMLElement>(fallback = 640) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Read the current element width so the layout can adapt.
     const measure = () => setWidth(Math.max(260, Math.round(el.getBoundingClientRect().width)));
     measure();
     if (typeof ResizeObserver === 'undefined') return;

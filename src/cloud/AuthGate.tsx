@@ -18,6 +18,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   return <CloudGate client={supabase}>{children}</CloudGate>;
 }
 
+/** Restore the saved login and listen for sign-in or sign-out before choosing which screen to show. */
 function CloudGate({ client, children }: { client: SupabaseClient; children: ReactNode }) {
   // undefined = still checking for a saved login
   const [session, setSession] = useState<Session | null | undefined>(undefined);

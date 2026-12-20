@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { facingCameraFeedback, outOfFrameFeedback } from '../../src/engine/frameCheck';
 
+/** Create a landmark with controlled position and visibility. */
 const lm = (x: number, y: number, visibility = 0.99) => ({ x, y, z: 0, visibility });
+/** Build a test body whose joints can be moved out of frame. */
 const body = () => Array.from({ length: 33 }, () => lm(0.5, 0.5));
 
 describe('outOfFrameFeedback', () => {

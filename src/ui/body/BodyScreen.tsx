@@ -39,6 +39,7 @@ const RANGES: { label: string; days: number | null }[] = [
 ];
 
 const GOAL_NAMES = { lose: 'Lose weight', gain: 'Gain weight', maintain: 'Maintain weight' } as const;
+/** Format a calendar date for the body dashboard. */
 const fmtDate = (d: Date) => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
 /** Body tab: weight goal, weigh-ins, progress chart and stats. */
@@ -53,6 +54,7 @@ export function BodyScreen() {
   const [showAll, setShowAll] = useState(false);
   const workoutDays = useMemo(() => [...trainingDays(loadHistory()).keys()], []);
 
+  // Refresh the dashboard and warn if the change could not be saved locally.
   const update = (next: BodyData) => {
     setData(next);
     if (!saveBody(next)) setError("Couldn't save: browser storage is full or blocked.");
@@ -61,6 +63,7 @@ export function BodyScreen() {
   const unit = data.unit;
   const goal = data.goal;
 
+  // Apply the goal returned by the setup form.
   const saveGoal = (g: BodyGoal, u: WeightUnit, currentKg: number) => {
     let next: BodyData = { ...data, goal: g, unit: u };
     // record today's weight if it changed (or it's the very first goal)
@@ -93,6 +96,7 @@ export function BodyScreen() {
   const startDate = parseDay(goal.startDate);
   const weeksIn = Math.max(0, Math.floor((Date.now() - startDate.getTime()) / (7 * 86_400_000)));
 
+  // Validate the entered weight in kilograms before recording the weigh-in.
   const addWeight = () => {
     const num = Number(value);
     const kg = fromDisplay(num, unit);
@@ -115,6 +119,7 @@ export function BodyScreen() {
       ? t('Log at least 3 weigh-ins over a week to see your pace')
       : t('{pace} per week (last 8 weeks)', { pace: formatChange(pace, unit) });
 
+  // Choose the progress message shown alongside the goal.
   const statusText = (() => {
     if (progress.reached) return goal.type === 'maintain' ? t('On target 👍') : t('Goal reached! 🎉');
     if (goal.type === 'maintain') return t('{w} outside your target range', { w: formatWeight(progress.remaining, unit) });
@@ -316,6 +321,7 @@ export function BodyScreen() {
   );
 }
 
+/** Display one labeled measurement. */
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className={styles.stat} title={hint ? t(hint) : undefined}>

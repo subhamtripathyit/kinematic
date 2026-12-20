@@ -10,6 +10,7 @@ import { loadBody, mergeBody, saveBody, type BodyData } from './body';
 const KEY = 'kinematic.history.v1';
 const MAX_SESSIONS = 1000;
 
+/** Read saved workout summaries, returning an empty list if they cannot be loaded. */
 export function loadHistory(): SessionSummary[] {
   try {
     const raw = localStorage.getItem(KEY);
@@ -21,6 +22,7 @@ export function loadHistory(): SessionSummary[] {
   }
 }
 
+/** Write the session list and report whether browser storage accepted it. */
 function writeHistory(all: SessionSummary[]): boolean {
   try {
     localStorage.setItem(KEY, JSON.stringify(all.slice(0, MAX_SESSIONS)));
@@ -35,6 +37,7 @@ export function saveSession(session: SessionSummary): boolean {
   return writeHistory([session, ...loadHistory()]);
 }
 
+/** Remove saved workout history from this browser. */
 export function clearHistory(): void {
   try {
     localStorage.removeItem(KEY);
@@ -43,6 +46,7 @@ export function clearHistory(): void {
   }
 }
 
+/** Check the fields needed to treat imported data as a session. */
 function isValidSession(s: unknown): s is SessionSummary {
   const x = s as SessionSummary;
   return !!x && typeof x.id === 'string' && typeof x.exerciseId === 'string' && Array.isArray(x.sets) && !!x.totals;
@@ -147,6 +151,7 @@ export function importBackup(text: string): { sessionsAdded: number; routinesAdd
 /** One row per set, for Excel / Google Sheets. */
 export function exportCsv(history: SessionSummary[]): string {
   const header = ['date', 'exercise', 'routine', 'set', 'reps', 'good_form_reps', 'partial_reps', 'held_seconds', 'form_score', 'time_under_tension_seconds'];
+  // Escape a value for use in a CSV field.
   const esc = (v: string | number) => {
     const s = String(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;

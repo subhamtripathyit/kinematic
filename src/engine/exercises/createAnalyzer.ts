@@ -128,10 +128,12 @@ export interface HoldDefinition extends BaseDefinition {
 
 export type ExerciseDefinition = RepDefinition | HoldDefinition;
 
+/** Narrow the definition to a timed hold so its hold rules are available. */
 export function isHold(def: ExerciseDefinition): def is HoldDefinition {
   return def.kind === 'hold';
 }
 
+/** Choose whether the workout target is time or repetitions. */
 export function exerciseKind(def: ExerciseDefinition): ExerciseKind {
   return isHold(def) ? 'hold' : 'reps';
 }
@@ -152,6 +154,7 @@ const TOO_FAST: Feedback = { id: 'too-fast', message: 'Slow down', level: 'warn'
 const LOCKOUT: Feedback = { id: 'lockout', message: 'Go all the way back to the start', level: 'info' };
 const HOLDING: Feedback = { id: 'holding', message: 'Hold it, looking good', level: 'good' };
 
+/** Start a set with zero counts and no recorded mistakes. */
 export function emptyStats(): ExerciseStats {
   return {
     reps: 0,
@@ -167,6 +170,7 @@ export function emptyStats(): ExerciseStats {
   };
 }
 
+/** Snapshot the current statistics so later frames cannot change earlier results. */
 const copyStats = (s: ExerciseStats): ExerciseStats => ({
   ...s,
   formScores: [...s.formScores],
@@ -193,6 +197,7 @@ export function createAnalyzerFromDefinition(def: ExerciseDefinition, options: A
   return isHold(def) ? createHoldAnalyzer(def, options) : createRepAnalyzer(def, options);
 }
 
+/** Enable only checks allowed at this training level, defaulting unmarked checks to level 2. */
 const checkOn = (minLevel: number | undefined, maxCheckLevel: number) => (minLevel ?? 2) <= maxCheckLevel;
 
 /** The rep thresholds for a level: half range at level 1, a full lockout at level 5+. */
@@ -213,6 +218,7 @@ export function levelCounter(cfg: RepCounterConfig, level?: Level): RepCounterCo
 
 // ---------- Rep exercises ----------
 
+/** Create one counter and its supporting state for successive frames of a counted exercise. */
 function createRepAnalyzer(def: RepDefinition, options: AnalyzerOptions): ExerciseAnalyzer {
   const rules = levelRules(options.level);
   // the full-depth point has to hold for 2 frames (a single glitchy frame doesn't count)
@@ -246,6 +252,7 @@ function createRepAnalyzer(def: RepDefinition, options: AnalyzerOptions): Exerci
     const { startThreshold: start, activeThreshold: active } = counterCfg;
     return (start - peak) / (start - active);
   };
+  // Pick the deeper reading, accounting for angles that shrink as the rep progresses.
   const moreActive = (a: number, b: number) =>
     counterCfg.direction === 'decrease' ? Math.min(a, b) : Math.max(a, b);
 
@@ -277,10 +284,12 @@ function createRepAnalyzer(def: RepDefinition, options: AnalyzerOptions): Exerci
     sideVotes.right = 0;
   };
 
+  // Tally how often this coaching message applies.
   const addMistake = (message: string) => {
     stats.mistakes[message] = (stats.mistakes[message] ?? 0) + 1;
   };
 
+  // Package this frame’s feedback, measurement and statistics for the workout screen.
   const result = (feedback: Feedback | null, inFrame: boolean, value: number | null): AnalyzerResult => ({
     stats: copyStats(stats),
     feedback,
@@ -299,6 +308,7 @@ function createRepAnalyzer(def: RepDefinition, options: AnalyzerOptions): Exerci
     cameraView: def.cameraView,
     setupHint: def.setupHint,
 
+    // Validate the pose before feeding the movement to the counter and scoring any completed attempt.
     update(frame) {
       const now = frame?.timestamp ?? performance.now();
       if (!frame) return result(gate.update(outOfFrameFeedback(null, []), now), false, null);
@@ -418,6 +428,7 @@ function createRepAnalyzer(def: RepDefinition, options: AnalyzerOptions): Exerci
       return result(shown, true, value);
     },
 
+    // Clear the counter, filters and set statistics before tracking again.
     reset() {
       counter.reset();
       smoother.reset();
@@ -442,6 +453,7 @@ function createRepAnalyzer(def: RepDefinition, options: AnalyzerOptions): Exerci
 
 // ---------- Timed (hold) exercises ----------
 
+/** Track time in a valid pose across frames for exercises such as planks. */
 function createHoldAnalyzer(def: HoldDefinition, options: AnalyzerOptions): ExerciseAnalyzer {
   const checks = def.checks.filter((c) => checkOn(c.minLevel, levelRules(options.level).maxCheckLevel));
   const smoother = new Smoother(0.5);
@@ -464,6 +476,7 @@ function createHoldAnalyzer(def: HoldDefinition, options: AnalyzerOptions): Exer
     return shown;
   };
 
+  // Include whether the hold is currently counting alongside the accumulated time.
   const result = (feedback: Feedback | null, inFrame: boolean, value: number | null, holding: boolean): AnalyzerResult => ({
     stats: copyStats(stats),
     feedback,
@@ -482,6 +495,7 @@ function createHoldAnalyzer(def: HoldDefinition, options: AnalyzerOptions): Exer
     cameraView: def.cameraView,
     setupHint: def.setupHint,
 
+    // Check position and form, then credit time only when the hold qualifies.
     update(frame) {
       const now = frame?.timestamp ?? performance.now();
       // Time since the last frame, capped so a frozen tab doesn't add a big jump.
@@ -527,6 +541,7 @@ function createHoldAnalyzer(def: HoldDefinition, options: AnalyzerOptions): Exer
       return result(shown, true, value, holding);
     },
 
+    // Clear timing and feedback so the next hold starts from zero.
     reset() {
       smoother.reset();
       gate.reset();

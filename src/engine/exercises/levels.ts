@@ -15,10 +15,12 @@ export const LEVELS: { id: Level; name: string; experience: string; effect: stri
   { id: 6, name: 'Athlete', experience: '3+ years', effect: 'Deepest reps, strictest form and tempo.' },
 ];
 
+/** Look up the display details for a training level. */
 export function levelInfo(level: Level) {
   return LEVELS[level - 1];
 }
 
+/** Check that a value represents a supported training level. */
 export function isLevel(v: unknown): v is Level {
   return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 6;
 }

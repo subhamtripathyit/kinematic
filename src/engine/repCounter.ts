@@ -41,6 +41,7 @@ export class RepCounter {
     return this.cfg.direction === 'decrease' ? value < threshold : value > threshold;
   }
 
+  // Feed in one measurement per frame. Returning to rest emits a full or partial rep.
   update(value: number): RepEvent {
     const { restThreshold, startThreshold, activeThreshold } = this.cfg;
 
@@ -65,6 +66,7 @@ export class RepCounter {
     return null;
   }
 
+  // Drop any unfinished rep and its depth confirmation frames.
   reset(): void {
     this.phase = 'rest';
     this.activeStreak = 0;

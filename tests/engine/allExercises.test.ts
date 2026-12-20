@@ -22,6 +22,7 @@ const IDX = {
   right: { shoulder: 12, elbow: 14, wrist: 16, hip: 24, knee: 26, ankle: 28, heel: 30, toe: 32 },
 };
 
+/** Convert test angles to radians for constructing joint coordinates. */
 const rad = (d: number) => (d * Math.PI) / 180;
 /** point `len` away at direction `deg` (0 = right, 90 = down, -90 = up, 180 = left) */
 const at = (p: P, len: number, deg: number): P => ({ x: p.x + len * Math.cos(rad(deg)), y: p.y + len * Math.sin(rad(deg)) });
@@ -29,6 +30,7 @@ const at = (p: P, len: number, deg: number): P => ({ x: p.x + len * Math.cos(rad
 /** near = left side (well seen); far = right side, partly hidden (side view) or fully seen (front view) */
 function toLandmarks(near: Side, far: Side | null, farVis: number, nose?: P): Landmark[] {
   const lms: Landmark[] = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, z: 0, visibility: 0.05 }));
+  // Fill one side of the landmark array with controlled visibility.
   const put = (s: Side, idx: typeof IDX.left, vis: number) => {
     for (const k of ['shoulder', 'elbow', 'wrist', 'hip', 'knee', 'ankle'] as const) lms[idx[k]] = { ...s[k], z: 0, visibility: vis };
     // feet flat: heel just behind and toe just ahead of the ankle, on the same level
@@ -42,6 +44,7 @@ function toLandmarks(near: Side, far: Side | null, farVis: number, nose?: P): La
   return lms;
 }
 
+/** Replay synthetic frames through the exercise analyzer at the requested level. */
 function run(id: string, frames: Landmark[][], level?: 1 | 2 | 3 | 4 | 5 | 6) {
   const a = createAnalyzer(id, level ? { level } : undefined);
   let ts = 0;
@@ -65,6 +68,7 @@ function cycle(reps: number, steps = 18): number[] {
   for (let i = 0; i < 10; i++) out.push(0);
   return out;
 }
+/** Interpolate between two values to simulate movement over several frames. */
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // ---------- pose builders ----------
@@ -146,8 +150,10 @@ interface Case {
   wrongPosition?: (t: number) => Landmark[];
 }
 
+/** Build a side view with low visibility on the far side. */
 const side = (s: Side) => toLandmarks(s, null, 0.3);
 
+/** Generate both sides of a front-facing test pose. */
 const front = (build: (dir: 1 | -1) => Side, nose?: P) => {
   const [l, r] = frontPair(build);
   return toLandmarks(l, r, 0.95, nose);
@@ -464,6 +470,7 @@ describe('every rep exercise judges properly', () => {
 });
 
 describe('timed holds', () => {
+  // Repeat a stationary frame at 30 frames per second to test hold timing.
   const hold = (id: string, frame: Landmark[], seconds = 3) => run(id, Array.from({ length: Math.round(seconds * 30) }, () => frame));
 
   it('plank: good form runs the timer, sagging hips stop it', () => {
@@ -472,6 +479,7 @@ describe('timed holds', () => {
   });
 
   it('wall sit: knees at 90° runs the timer, standing does not', () => {
+    // Build a wall sit at a chosen knee angle.
     const sit = (knee: number) => {
       const s = standing(knee, 0);
       return side(s);

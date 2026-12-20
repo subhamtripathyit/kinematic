@@ -8,6 +8,7 @@ export function drawSkeleton(ctx: CanvasRenderingContext2D, frame: PoseFrame | n
   if (!frame) return;
 
   const lms = frame.landmarks;
+  // Only draw joints that pass the visibility check.
   const ok = (i: number) => (lms[i]?.visibility ?? 0) >= 0.5;
 
   ctx.lineWidth = Math.max(3, width / 300);

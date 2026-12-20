@@ -39,6 +39,7 @@ describe('backup', () => {
     };
   });
 
+  // Build a session fixture with a distinct ID for scoring tests.
   const session = (id: string): SessionSummary => ({
     id,
     date: new Date().toISOString(),

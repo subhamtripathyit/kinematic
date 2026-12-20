@@ -66,8 +66,11 @@ export function cleanNumber(text: string, maxDigits: number, decimals: number): 
 
 // ---------- units ----------
 
+/** Convert stored kilograms to the user’s preferred unit. */
 export const toDisplay = (kg: number, unit: WeightUnit) => (unit === 'kg' ? kg : kg * LB_PER_KG);
+/** Convert a weight entered by the user back to kilograms. */
 export const fromDisplay = (value: number, unit: WeightUnit) => (unit === 'kg' ? value : value / LB_PER_KG);
+/** Format a weight for display in the selected unit. */
 export const formatWeight = (kg: number, unit: WeightUnit, digits = 1) => `${toDisplay(kg, unit).toFixed(digits)} ${unit}`;
 /** "+1.2 kg" / "−3.4 kg" */
 export const formatChange = (kg: number, unit: WeightUnit) => {
@@ -77,18 +80,21 @@ export const formatChange = (kg: number, unit: WeightUnit) => {
 
 // ---------- dates ----------
 
+/** Build a date key using the local calendar day. */
 export const todayKey = () => dayKey(new Date());
 /** Local-midnight Date for a YYYY-MM-DD key. */
 export function parseDay(key: string): Date {
   const [y, m, d] = key.split('-').map(Number);
   return new Date(y, m - 1, d);
 }
+/** Measure the gap between two calendar days. */
 const daysBetween = (a: string, b: string) => Math.round((parseDay(b).getTime() - parseDay(a).getTime()) / DAY_MS);
 
 // ---------- storage ----------
 
 const EMPTY: BodyData = { unit: 'kg', goal: null, entries: [] };
 
+/** Read saved goals and weigh-ins, falling back to initial data when unavailable. */
 export function loadBody(): BodyData {
   try {
     const raw = localStorage.getItem(KEY);
@@ -106,6 +112,7 @@ export function loadBody(): BodyData {
   }
 }
 
+/** Persist the body data and report whether the write succeeded. */
 export function saveBody(data: BodyData): boolean {
   try {
     localStorage.setItem(KEY, JSON.stringify(data));
@@ -132,6 +139,7 @@ export function mergeBody(local: BodyData, incoming: Partial<BodyData> | undefin
 
 // ---------- entries ----------
 
+/** Return a chronological copy without reordering the original weigh-ins. */
 export const sortEntries = (entries: WeightEntry[]) => [...entries].sort((a, b) => a.date.localeCompare(b.date));
 
 /** Add a weigh-in. A second entry on the same day replaces the first (that's how you fix a typo). */
@@ -141,6 +149,7 @@ export function addEntry(data: BodyData, date: string, weightKg: number): BodyDa
   return { ...data, entries: sortEntries([...others, entry]) };
 }
 
+/** Return body data without the selected weigh-in. */
 export function removeEntry(data: BodyData, id: string): BodyData {
   return { ...data, entries: data.entries.filter((e) => e.id !== id) };
 }
@@ -151,6 +160,7 @@ export function currentWeight(data: BodyData): number | null {
   return sorted.length ? sorted[sorted.length - 1].weightKg : (data.goal?.startWeightKg ?? null);
 }
 
+/** Count days since the latest entry, or return null if there are none. */
 export function daysSinceLastWeighIn(data: BodyData, today = todayKey()): number | null {
   const sorted = sortEntries(data.entries);
   return sorted.length ? daysBetween(sorted[sorted.length - 1].date, today) : null;
@@ -211,6 +221,7 @@ export interface GoalProgress {
 /** Within this many kg of the target counts as "on target" for maintain goals. */
 export const MAINTAIN_BAND_KG = 1.5;
 
+/** Compare the current weight with the goal’s starting and target weights. */
 export function goalProgress(goal: BodyGoal, currentKg: number): GoalProgress {
   const change = currentKg - goal.startWeightKg;
   if (goal.type === 'maintain') {
@@ -249,6 +260,7 @@ function comfortableRate(type: GoalType, weightKg: number): number {
   return type === 'lose' ? Math.min(0.75, weightKg * 0.0075) : 0.3;
 }
 
+/** Estimate a target date from the weight change and suggested weekly pace. */
 export function suggestedTargetDate(type: GoalType, fromKg: number, goalKg: number, from = todayKey()): string | null {
   if (type === 'maintain') return null;
   const delta = Math.abs(goalKg - fromKg);
@@ -278,12 +290,14 @@ export function paceCheck(type: GoalType, fromKg: number, goalKg: number, target
 
 // ---------- BMI ----------
 
+/** Calculate BMI from kilograms and centimetres when height is available. */
 export function bmi(weightKg: number, heightCm: number | undefined): number | null {
   if (!heightCm || heightCm < 100 || heightCm > 250) return null;
   const m = heightCm / 100;
   return weightKg / (m * m);
 }
 
+/** Choose the display category for a calculated BMI. */
 export function bmiCategory(value: number): string {
   if (value < 18.5) return 'underweight';
   if (value < 25) return 'healthy';

@@ -13,7 +13,9 @@ export interface Demo {
   mistakes: string[];
 }
 
+/** Place the figure on the floor with one joint anchored horizontally. */
 const ground = (joint: string, x: number, scale?: number): Placement => ({ y: { mode: 'ground' }, x: { joint, x }, scale });
+/** Anchor a joint to a fixed point so the figure can hang from a bar. */
 const onBar = (joint: string, x: number, y: number, scale?: number): Placement => ({
   y: { mode: 'joint', joint, y },
   x: { joint, x },

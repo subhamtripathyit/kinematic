@@ -26,6 +26,7 @@ export interface Joints {
   ankle: number;
 }
 
+/** Map joint names to landmark indices for one side of the body. */
 export function sideJoints(side: Side): Joints {
   return side === 'left'
     ? { shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27 }

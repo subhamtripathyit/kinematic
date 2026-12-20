@@ -40,6 +40,7 @@ const MAX_DURATION_MS = 90 * 60 * 1000;
 const VIDEO_TYPES = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
 const SOUND_TYPES = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
 
+/** Choose a recording format supported by this browser. */
 function pickType(withSound = false): string | null {
   if (typeof MediaRecorder === 'undefined') return null;
   return (withSound ? SOUND_TYPES : VIDEO_TYPES).find((type) => MediaRecorder.isTypeSupported(type)) ?? null;
@@ -98,6 +99,7 @@ class SessionRecorder {
     return this.starting;
   }
 
+  /** Begin capturing the workout canvas and any enabled audio. */
   private async start(withSound: boolean): Promise<void> {
     this.clearLast();
     this.soundBlocked = false;
@@ -125,6 +127,7 @@ class SessionRecorder {
     this.pausedAt = 0;
   }
 
+  // Suspend capture and mark when the pause began.
   pause(): void {
     if (this.media?.state === 'recording') {
       this.media.pause();
@@ -132,6 +135,7 @@ class SessionRecorder {
     }
   }
 
+  /** Continue capturing and account for the time spent paused. */
   private resume(): void {
     if (this.media?.state === 'paused') {
       this.media.resume();
@@ -182,6 +186,7 @@ class SessionRecorder {
     return this.stopping;
   }
 
+  /** Collect the final media chunks and prepare the recording for playback or download. */
   private async finish(): Promise<Recording | null> {
     const media = this.media;
     if (!media) return this.last;
@@ -223,6 +228,7 @@ class SessionRecorder {
     this.mic = null;
   }
 
+  /** Release the previous recording’s object URL. */
   private clearLast(): void {
     if (this.last) URL.revokeObjectURL(this.last.url);
     this.last = null;
@@ -231,8 +237,10 @@ class SessionRecorder {
 
 export const sessionRecorder = new SessionRecorder();
 
+/** Draw the tracked skeleton onto the recorded frame. */
 function drawBones(ctx: CanvasRenderingContext2D, frame: PoseFrame, w: number, h: number): void {
   const lms = frame.landmarks;
+  // Skip joints that lack enough visibility to draw reliably.
   const ok = (i: number) => (lms[i]?.visibility ?? 0) >= 0.5;
   ctx.lineWidth = Math.max(3, w / 250);
   ctx.lineCap = 'round';
@@ -256,6 +264,7 @@ function drawBones(ctx: CanvasRenderingContext2D, frame: PoseFrame, w: number, h
 
 const TIP_COLORS = { good: '#4ade80', warn: '#fbbf24', info: '#93c5fd' } as const;
 
+/** Paint workout numbers and coaching cues directly into the saved video. */
 function drawHud(ctx: CanvasRenderingContext2D, hud: Hud, w: number, h: number): void {
   const pad = Math.round(w * 0.025);
   const big = Math.round(Math.max(22, w * 0.06));

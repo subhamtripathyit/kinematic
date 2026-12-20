@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { WorkoutSession } from '../../src/state/workoutSession';
 import { totalStats } from '../../src/state/session';
 
+/** Supply rep and hold totals without running a camera or pose detector. */
 const stats = (reps: number, holdMs = 0) => ({
   reps,
   goodReps: reps,

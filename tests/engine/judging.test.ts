@@ -60,6 +60,7 @@ function arm(shoulder: P, elbowDeg: number, upperDir = 90): Pose {
   return { [L.shoulder]: shoulder, [L.elbow]: elbow, [L.wrist]: wrist };
 }
 
+/** Place the knee and ankle directly below the hip to simulate standing. */
 const standingLegs = (hip: P): Pose => ({ [L.hip]: hip, [L.knee]: at(hip, 0.2, 90), [L.ankle]: at(hip, 0.4, 90) });
 
 describe('position checks', () => {
@@ -92,6 +93,7 @@ describe('position checks', () => {
 });
 
 describe('glitch protection', () => {
+  // Build a squat pose for testing whether the analyzer accepts the movement.
   const squatFrame = (kneeDeg: number) => {
     const hip = { x: 0.5, y: 0.5 };
     const knee = at(hip, 0.2, 90 - (180 - kneeDeg) / 2);

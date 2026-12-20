@@ -12,6 +12,7 @@ let enginePromise: Promise<PoseEngine> | null = null;
 /** bumps on every release, so a camera request that finishes too late is thrown away */
 let generation = 0;
 
+/** Check whether the existing stream still has a live video track. */
 const isLive = (s: MediaStream) => s.getVideoTracks().some((t) => t.readyState === 'live');
 
 /** Get the camera (reusing the running one if possible) and show it in this <video>. */

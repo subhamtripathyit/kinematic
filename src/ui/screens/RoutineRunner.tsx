@@ -78,6 +78,7 @@ export function RoutineRunner({
   const total = routine.steps.length;
   const step = routine.steps[index];
 
+  // Advance to the next step or finish the routine with the latest results.
   const goNext = (latest: SessionSummary[]) => {
     if (index + 1 >= total) {
       voice.say(t('Routine complete. Great work!'), { interrupt: true });
@@ -177,6 +178,7 @@ interface UpNextProps {
   onEnd: () => void;
 }
 
+/** Preview the next exercise between routine steps. */
 function UpNext({
   routine,
   index,

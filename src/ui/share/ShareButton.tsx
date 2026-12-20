@@ -7,6 +7,7 @@ export function ShareButton({ card, filename }: { card: CardData; filename: stri
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Create the summary image and offer sharing or download.
   const onClick = async () => {
     setBusy(true);
     setStatus(null);

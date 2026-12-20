@@ -9,6 +9,7 @@ import styles from './PickerScreen.module.css';
 
 type Filter = Category | 'all';
 
+/** Show available exercises and pass the user’s selection to the app. */
 export function PickerScreen({
   onSelect,
   weeklyGoal,
@@ -121,6 +122,7 @@ export function PickerScreen({
   );
 }
 
+/** Display one exercise and its available actions. */
 function ExerciseCard({ ex, onSelect }: { ex: ExerciseDefinition; onSelect: (exerciseId: string) => void }) {
   return (
     <button className={styles.card} onClick={() => onSelect(ex.id)}>

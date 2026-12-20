@@ -25,6 +25,7 @@ interface Props {
 export function RoutinesScreen({ builtIn, custom, onStart, onNew, onEdit, onCopy, onDelete, level, onLevelChange }: Props) {
   // built-in routines, sized for the user's level; the ones that suit the level come first
   const effective: Level = level ?? 3;
+  // Check whether the exercise target should be shown in seconds.
   const holdId = (id: string) => isHold(getExercise(id));
   const scaled = builtIn.map((r) => scaleRoutine(r, effective, holdId));
   const recommended = scaled.filter((r) => suitsLevel(r, effective));
@@ -73,6 +74,7 @@ export function RoutinesScreen({ builtIn, custom, onStart, onNew, onEdit, onCopy
   );
 }
 
+/** Preview a routine and expose the actions available for it. */
 function RoutineCard({
   routine,
   onStart,

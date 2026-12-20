@@ -24,6 +24,7 @@ export class FeedbackGate {
     this.candidateFrames = 0;
   }
 
+  // Decide which coaching message stays visible when frame predictions fluctuate.
   update(candidate: Feedback | null, now: number): Feedback | null {
     // A warning may replace a "good"/"info" message straight away; otherwise wait minShowMs.
     const canReplace =
@@ -55,6 +56,7 @@ export class FeedbackGate {
     return this.current;
   }
 
+  // Forget pending and displayed messages before the next set.
   reset(): void {
     this.current = null;
     this.shownAt = 0;

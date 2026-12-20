@@ -24,12 +24,14 @@ export type SessionEvent =
   | { type: 'rest-over'; nextSet: number }
   | null;
 
+/** Choose initial workout targets for a counted or timed exercise. */
 export function defaultPlan(kind: ExerciseKind): WorkoutPlan {
   return kind === 'hold'
     ? { mode: 'plan', sets: 3, target: 30, restSec: 60 }
     : { mode: 'plan', sets: 3, target: 10, restSec: 60 };
 }
 
+/** Keep an unfinished set if it has any attempts or at least one second of hold time. */
 const hasProgress = (s: ExerciseStats) => s.reps > 0 || s.partialReps > 0 || s.holdMs >= 1000;
 
 /**
@@ -53,6 +55,7 @@ export class WorkoutSession {
     readonly kind: ExerciseKind,
   ) {}
 
+  // Compare the current set’s reps or hold time with its planned target.
   isTargetReached(stats: ExerciseStats): boolean {
     if (this.plan.mode === 'free') return false;
     return this.kind === 'hold' ? stats.holdMs >= this.plan.target * 1000 : stats.reps >= this.plan.target;
@@ -87,6 +90,7 @@ export class WorkoutSession {
     return { type: 'set-complete', setNumber, isLast };
   }
 
+  // Calculate the rest countdown in seconds from the supplied clock reading.
   restRemainingSec(now: number): number {
     if (this.phase !== 'resting' || this.openRest) return 0;
     return Math.max(0, Math.ceil((this.restEndsAt - now) / 1000));
@@ -110,6 +114,7 @@ export class WorkoutSession {
     this.restEndsAt = now + Math.min(Math.max(remaining, 0), maxSec * 1000);
   }
 
+  // Advance immediately if the workout is currently resting.
   skipRest(): SessionEvent {
     return this.phase === 'resting' ? this.startNextSet() : null;
   }
@@ -122,6 +127,7 @@ export class WorkoutSession {
     this.phase = 'done';
   }
 
+  /** Switch back to work and notify the screen that a new set is starting. */
   private startNextSet(): SessionEvent {
     this.currentSet++;
     this.phase = 'working';

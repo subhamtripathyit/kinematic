@@ -78,6 +78,7 @@ describe('training levels', () => {
 });
 
 describe('routines scaled to a level', () => {
+  // Identify timed exercises when checking routine targets.
   const holdId = (id: string) => isHold(getExercise(id));
   const legDay = BUILT_IN_ROUTINES.find((r) => r.id === 'builtin-leg-day')!;
 

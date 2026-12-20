@@ -66,6 +66,7 @@ export function SetupScreen({
 
   const limits = hold ? { min: 5, max: 600 } : { min: 1, max: 100 };
 
+  // Build the selected free or structured workout plan before starting.
   const start = () => {
     if (mode === 'free') {
       // Keep the last sets/target so switching back to "Sets & reps" remembers them.

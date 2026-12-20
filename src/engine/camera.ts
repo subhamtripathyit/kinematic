@@ -64,6 +64,7 @@ async function zoomAllTheWayOut(stream: MediaStream): Promise<void> {
   }
 }
 
+/** Stop the camera tracks so the browser can release the device. */
 export function stopCamera(stream: MediaStream | null): void {
   stream?.getTracks().forEach((track) => track.stop());
 }

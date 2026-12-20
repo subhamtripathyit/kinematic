@@ -5,6 +5,7 @@ export function dayKey(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+/** Shift a date by calendar days. */
 const addDays = (d: Date, n: number) => {
   const x = new Date(d);
   x.setDate(x.getDate() + n);
@@ -34,6 +35,7 @@ export function currentStreak(history: SessionSummary[], today = new Date()): nu
   return n;
 }
 
+/** Find the longest run of consecutive workout days. */
 export function longestStreak(history: SessionSummary[]): number {
   const keys = [...trainingDays(history).keys()].sort();
   let best = 0;

@@ -18,6 +18,7 @@ export async function makeShareImage(d: CardData): Promise<Blob> {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is not supported in this browser.');
+  // Build a canvas font specification for the share image.
   const font = (weight: number, px: number) => `${weight} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
 
   // background
@@ -86,12 +87,14 @@ export async function makeShareImage(d: CardData): Promise<Blob> {
   );
 }
 
+/** Fit text into the available card width. */
 function fitText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, maxWidth: number) {
   let t = text;
   while (t.length > 1 && ctx.measureText(t).width > maxWidth) t = t.slice(0, -2) + '…';
   ctx.fillText(t, x, y);
 }
 
+/** Draw a rounded rectangle on the share canvas. */
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);

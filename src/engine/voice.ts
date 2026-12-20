@@ -18,6 +18,7 @@ export class VoiceCoach {
     return this.synth !== null;
   }
 
+  // Apply the user’s voice preference to the coach.
   setEnabled(on: boolean): void {
     this.enabled = on;
     if (!on) this.synth?.cancel();
@@ -46,6 +47,7 @@ export class VoiceCoach {
     this.synth.speak(utterance);
   }
 
+  // Cancel queued or ongoing speech.
   stop(): void {
     this.synth?.cancel();
   }

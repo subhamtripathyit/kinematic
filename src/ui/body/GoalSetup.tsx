@@ -38,6 +38,7 @@ const GOALS: { id: GoalType; label: string; hint: string }[] = [
   { id: 'maintain', label: 'Maintain', hint: 'Stay where you are' },
 ];
 
+/** Format the goal date for display. */
 const fmtDate = (key: string) => parseDay(key).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
 /** First-time setup (or edit): goal type, height, current and goal weight, optional target date. */
@@ -54,8 +55,10 @@ export function GoalSetup({ unit: initialUnit, initial, currentKg, onSave, onCan
   const [target, setTarget] = useState(initial?.targetDate ?? '');
   const [error, setError] = useState<string | null>(null);
 
+  // Keep entered weights equivalent when switching units.
   const switchUnit = (u: WeightUnit) => {
     if (u === unit) return;
+    // Convert one input field to the newly selected unit.
     const conv = (s: string) => (s && !Number.isNaN(Number(s)) ? toDisplay(fromDisplay(Number(s), unit), u).toFixed(1) : s);
     setCurrent(conv(current));
     setGoal(conv(goal));
@@ -110,6 +113,7 @@ export function GoalSetup({ unit: initialUnit, initial, currentKg, onSave, onCan
     return null;
   }, [numbersOk, type, goalKgVal, currentKgVal]);
 
+  // Validate the form before sending the goal back to the dashboard.
   const save = () => {
     if (!Number.isFinite(currentKgVal) || !inRange(currentKgVal)) return setError(t('Enter your current weight ({min} – {max}).', rangeText));
     if (type !== 'maintain' && (!Number.isFinite(goalKgVal) || !inRange(goalKgVal))) {

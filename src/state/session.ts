@@ -17,6 +17,7 @@ export interface SessionSummary {
   routine?: { id: string; name: string };
 }
 
+/** Initialize the totals that accumulate across sets. */
 export function emptyTotals(): ExerciseStats {
   return {
     reps: 0,
@@ -52,6 +53,7 @@ export function totalStats(sets: SetResult[]): ExerciseStats {
   return total;
 }
 
+/** Turn workout data into the summary used by the results screen and history. */
 export function buildSummary(
   exercise: { id: string; name: string; kind: ExerciseKind },
   plan: WorkoutPlan,
@@ -111,6 +113,7 @@ export function sortedMistakes(stats: ExerciseStats): [string, number][] {
   return Object.entries(stats.mistakes).sort((a, b) => b[1] - a[1]);
 }
 
+/** Turn elapsed time into a readable duration. */
 export function formatDuration(totalSec: number): string {
   const sec = Math.max(0, Math.round(totalSec));
   const m = Math.floor(sec / 60);

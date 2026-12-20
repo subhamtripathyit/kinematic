@@ -80,6 +80,7 @@ interface Actions {
   skipCountdown: () => void;
 }
 
+/** Coordinate camera input, exercise analysis and session progress for the live workout. */
 export function WorkoutScreen({
   exerciseId,
   plan,
@@ -134,6 +135,7 @@ export function WorkoutScreen({
   // The frame loop reads this ref (it can't see React state).
   const showDebugRef = useRef(false);
 
+  // Show or hide live video tracking diagnostics.
   const toggleDebug = () => {
     showDebugRef.current = !showDebugRef.current;
     setShowDebug(showDebugRef.current);
@@ -150,6 +152,7 @@ export function WorkoutScreen({
 
   // Keyboard: "D" shows/hides the debug panel, "M" mutes/unmutes the voice.
   useEffect(() => {
+    // Handle the keyboard shortcut for the debug panel.
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const key = e.key.toLowerCase();
@@ -184,6 +187,7 @@ export function WorkoutScreen({
     let hudCount = 0;
     let hudTip: Feedback | null = null;
     let hudValue: number | null = null;
+    // Build the on-screen numbers for the current work or rest phase.
     const hudNow = (now: number): Hud => {
       let main: string;
       if (session.phase === 'resting')
@@ -212,11 +216,13 @@ export function WorkoutScreen({
     let shownGateSecond = -1;
     let positionSince: number | null = null;
 
+    // Start a countdown using the workout clock.
     const beginCountdown = (now: number, seconds: number) => {
       gate = 'countdown';
       gateEndsAt = now + seconds * 1000;
       shownGateSecond = -1;
     };
+    // Choose whether to wait for the starting pose or begin a countdown.
     const startGate = (now: number) => {
       if (startMode === 'position') {
         gate = 'position';
@@ -227,6 +233,7 @@ export function WorkoutScreen({
         beginCountdown(now, countdownSec);
       }
     };
+    // Leave the start screen and clear setup movements before counting.
     const go = () => {
       gate = 'go';
       setGateView(null);
@@ -243,6 +250,7 @@ export function WorkoutScreen({
     let fps = 0;
     let lastDebugAt = 0;
 
+    // Clear set measurements and cached display values together.
     const resetLiveState = () => {
       analyzer.reset();
       statsRef.current = emptyStats();
@@ -255,6 +263,7 @@ export function WorkoutScreen({
       setDetails(EMPTY_DETAILS);
     };
 
+    // Stop the frame loop and finalize this workout only once.
     const finish = () => {
       if (finished) return;
       finished = true;
@@ -262,6 +271,7 @@ export function WorkoutScreen({
       onFinishRef.current(session.results, startedAtRef.current);
     };
 
+    // Translate session events into screen transitions and coaching cues.
     const handle = (event: SessionEvent, now: number) => {
       if (!event) return;
       if (event.type === 'set-complete') {
@@ -328,6 +338,7 @@ export function WorkoutScreen({
       },
     };
 
+    // Process each new video frame and update the display for the current workout phase.
     const loop = () => {
       if (finished) return;
       rafId = requestAnimationFrame(loop);
@@ -719,6 +730,7 @@ export function WorkoutScreen({
   );
 }
 
+/** Draw the icon for the current voice setting. */
 function SpeakerIcon({ muted }: { muted: boolean }) {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

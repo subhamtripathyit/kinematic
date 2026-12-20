@@ -11,6 +11,7 @@ export function useWakeLock(active: boolean): void {
     if (!active || !('wakeLock' in navigator)) return;
     let lock: WakeLockSentinel | null = null;
     let cancelled = false;
+    // Ask the browser to keep the screen awake during the workout.
     const request = async () => {
       try {
         const l = await navigator.wakeLock.request('screen');
@@ -20,6 +21,7 @@ export function useWakeLock(active: boolean): void {
         // not allowed right now (e.g. battery saver): the screen may still dim
       }
     };
+    // Reacquire the lock when the user returns to the tab.
     const onVisible = () => {
       if (document.visibilityState === 'visible') void request();
     };

@@ -18,6 +18,7 @@ interface Props {
   rule?: string;
 }
 
+/** Format an angle for the live diagnostics panel. */
 const deg = (v: number | null) => (v === null ? '–' : `${Math.round(v)}°`);
 
 /** Developer view: shows the numbers behind every decision, for tuning thresholds. */
@@ -63,11 +64,13 @@ export function DebugPanel({ snapshot, counter, rule }: Props) {
   );
 }
 
+/** Show the current measurement relative to the rep thresholds. */
 function ThresholdBar({ counter, value }: { counter: RepCounterConfig; value: number | null }) {
   const { restThreshold: rest, startThreshold: start, activeThreshold: active, direction } = counter;
   const all = [rest, start, active];
   const lo = Math.max(0, Math.min(...all) - 30);
   const hi = Math.min(180, Math.max(...all) + 30);
+  // Map a measurement to its location on the bar.
   const pos = (v: number) => `${((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * 100}%`;
   const rule =
     direction === 'decrease'
@@ -87,6 +90,7 @@ function ThresholdBar({ counter, value }: { counter: RepCounterConfig; value: nu
   );
 }
 
+/** Label one threshold on the bar. */
 function Marker({ at, label, kind }: { at: string; label: string; kind: 'rest' | 'start' | 'active' }) {
   return (
     <span className={`${styles.marker} ${styles[`m_${kind}`]}`} style={{ left: at }}>

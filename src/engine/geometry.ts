@@ -40,6 +40,7 @@ export function isVisible(lms: Landmark[], ids: number[], minVisibility = 0.5): 
 
 /** For side-view exercises: use whichever side of the body the camera sees better. */
 export function pickSide(lms: Landmark[]): Side {
+  // Sum landmark visibility to compare the two sides of the body.
   const score = (ids: number[]) => ids.reduce((sum, i) => sum + (lms[i]?.visibility ?? 0), 0);
   return score(LEFT_SIDE) >= score(RIGHT_SIDE) ? 'left' : 'right';
 }
@@ -50,11 +51,13 @@ export class Smoother {
 
   constructor(private readonly alpha = 0.5) {}
 
+  // Blend the latest reading with previous readings to reduce jitter.
   next(v: number): number {
     this.value = this.value === null ? v : this.alpha * v + (1 - this.alpha) * this.value;
     return this.value;
   }
 
+  // Discard the previous reading so the next sample starts a fresh series.
   reset(): void {
     this.value = null;
   }

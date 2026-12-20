@@ -23,8 +23,10 @@ interface DraftStep {
 const REST_OPTIONS = [0, 30, 45, 60, 90, 120, 180, 240, 300];
 const NAME_MAX = 40;
 const DESCRIPTION_MAX = 100;
+/** Decide whether this step’s target is in seconds. */
 const isHoldId = (id: string) => exerciseKind(getExercise(id)) === 'hold';
 let keyCounter = 0;
+/** Keep each draft row identifiable even when exercises repeat or move. */
 const nextKey = () => `step-${++keyCounter}`;
 
 /** Create or edit a custom routine. */
@@ -44,11 +46,13 @@ export function RoutineEditor({ initial, onSave, onCancel }: Props) {
   );
   const [error, setError] = useState<string | null>(null);
 
+  // Patch only the fields of the selected draft step.
   const update = (key: string, patch: Partial<DraftStep>) => {
     setSteps((list) => list.map((s) => (s.key === key ? { ...s, ...patch } : s)));
     setError(null);
   };
 
+  // Replace the exercise and adjust its target if the units change.
   const changeExercise = (key: string, exerciseId: string) => {
     const step = steps.find((s) => s.key === key);
     if (!step) return;
@@ -57,6 +61,7 @@ export function RoutineEditor({ initial, onSave, onCancel }: Props) {
     update(key, { exerciseId, ...(kindChanged ? { target: isHoldId(exerciseId) ? '30' : '10' } : {}) });
   };
 
+  // Reorder a step relative to its current position.
   const move = (index: number, delta: number) => {
     setSteps((list) => {
       const next = [...list];
@@ -67,11 +72,13 @@ export function RoutineEditor({ initial, onSave, onCancel }: Props) {
     });
   };
 
+  // Append a squat step with editable defaults.
   const addStep = () => {
     setSteps((list) => [...list, { key: nextKey(), exerciseId: 'squat', sets: '3', target: '10', restSec: 60 }]);
     setError(null);
   };
 
+  // Validate draft fields and convert text input to a routine for saving.
   const save = () => {
     const trimmed = name.trim();
     if (!trimmed) return setError(t('Give your routine a name.'));

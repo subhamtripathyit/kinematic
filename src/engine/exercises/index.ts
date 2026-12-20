@@ -52,12 +52,14 @@ export const EXERCISES: ExerciseDefinition[] = [
   overheadTricepExtension, ropePushdown, rodPushdown,
 ];
 
+/** Find a registered exercise by ID or throw if the ID is unknown. */
 export function getExercise(id: string): ExerciseDefinition {
   const def = EXERCISES.find((e) => e.id === id);
   if (!def) throw new Error(`Unknown exercise: ${id}`);
   return def;
 }
 
+/** Build a fresh analyzer for the selected exercise and training options. */
 export function createAnalyzer(id: string, options?: AnalyzerOptions): ExerciseAnalyzer {
   return createAnalyzerFromDefinition(getExercise(id), options);
 }

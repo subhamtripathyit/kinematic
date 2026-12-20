@@ -16,6 +16,7 @@ interface Props {
   streak?: number;
 }
 
+/** Present the completed workout results together for the routine. */
 export function RoutineSummaryScreen({
   routineName,
   totalExercises,

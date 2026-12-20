@@ -25,6 +25,7 @@ interface Props {
   streak?: number;
 }
 
+/** Show the session results and actions available after a workout. */
 export function SummaryScreen({
   summary,
   saved,
@@ -172,6 +173,7 @@ export function SummaryScreen({
   );
 }
 
+/** Render one labeled result in the summary. */
 function Stat({ label, value, hint }: { label: string; value: number | string; hint?: string }) {
   return (
     <div className={styles.stat} title={hint ? t(hint) : undefined}>

@@ -16,6 +16,7 @@ interface Props {
 
 const PAD = { top: 20, right: 20, bottom: 36, left: 48 };
 
+/** Shorten the workout date for the horizontal axis. */
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 
 /** Simple line chart drawn with SVG (no chart library needed). */
@@ -36,7 +37,9 @@ export function ProgressChart({ points, format, maxValue }: Props) {
   const max = maxValue ?? Math.max(1, ...points.map((p) => p.value)) * 1.15;
   const innerW = W - PAD.left - PAD.right;
   const innerH = H - PAD.top - PAD.bottom;
+  // Space sessions evenly and center a single result.
   const x = (i: number) => PAD.left + (points.length === 1 ? innerW / 2 : (i / (points.length - 1)) * innerW);
+  // Scale each result against the chart maximum, with zero at the bottom.
   const y = (v: number) => PAD.top + innerH - (v / max) * innerH;
   const line = points.map((p, i) => `${x(i)},${y(p.value)}`).join(' ');
   const gridValues = [0, max / 2, max];

@@ -36,6 +36,7 @@ const DEFAULTS: Settings = {
   plans: {},
 };
 
+/** Read saved preferences and supply defaults for missing settings. */
 export function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(KEY);
@@ -59,6 +60,7 @@ export function loadSettings(): Settings {
   }
 }
 
+/** Persist preferences for the next visit. */
 export function saveSettings(settings: Settings): void {
   try {
     localStorage.setItem(KEY, JSON.stringify(settings));

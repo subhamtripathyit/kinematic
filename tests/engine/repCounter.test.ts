@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { RepCounter, type RepCounterConfig } from '../../src/engine/repCounter';
 
+/** Replay measurements in order and collect only full or partial rep events. */
 function run(cfg: RepCounterConfig, values: number[]) {
   const counter = new RepCounter(cfg);
   return values.map((v) => counter.update(v)).filter(Boolean);

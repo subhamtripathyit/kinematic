@@ -18,6 +18,7 @@ const PART: Record<number, { name: string; plural: boolean }> = {
   28: { name: 'feet', plural: true },
 };
 
+/** Wrap a framing hint as informational feedback. */
 const info = (id: string, message: string): Feedback => ({ id, message, level: 'info' });
 
 /**
@@ -37,6 +38,7 @@ export function outOfFrameFeedback(lms: Landmark[] | null, required: number[]): 
   const above = sorted.find((i) => (lms[i]?.y ?? 1) <= 0.02);
   const sideways = sorted.find((i) => (lms[i]?.x ?? 0.5) <= 0.02 || (lms[i]?.x ?? 0.5) >= 0.98);
 
+  // Choose a body part name and matching verb for the camera hint.
   const say = (i: number) => {
     const p = PART[i] ?? { name: 'body', plural: false };
     return { name: p.name, verb: p.plural ? 'are' : 'is' };

@@ -12,6 +12,7 @@ export function PrintLog({ history, title, body }: { history: SessionSummary[]; 
   const scores = history.map((h) => formScore(h.kind, h.totals)).filter((x): x is number => x !== null);
   const avgScore = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
   const dates = history.map((h) => h.date).sort();
+  // Format a value for the printed workout log.
   const fmt = (iso: string) => new Date(iso).toLocaleDateString(undefined, { dateStyle: 'medium' });
 
   return (
@@ -76,6 +77,7 @@ export function PrintLog({ history, title, body }: { history: SessionSummary[]; 
   );
 }
 
+/** Include body tracking data in the printable report. */
 function BodySection({ body }: { body: BodyData }) {
   const goal = body.goal;
   if (!goal) return null;
