@@ -118,7 +118,7 @@ export function exportBackup(): string {
 }
 
 /** Restores a backup. Merges with what's already here: nothing is deleted, duplicates are skipped. */
-export function importBackup(text: string): { sessionsAdded: number; routinesAdded: number; weighInsAdded: number } {
+export function importBackup(text: string): { sessionsAdded: number; routinesAdded: number; weighInsAdded: number; bodyFatAdded: number } {
   let data: Partial<Backup>;
   try {
     data = JSON.parse(text) as Partial<Backup>;
@@ -143,9 +143,9 @@ export function importBackup(text: string): { sessionsAdded: number; routinesAdd
   if (newRoutines.length) saveCustomRoutines([...routines, ...newRoutines]);
 
   const body = mergeBody(loadBody(), data.body);
-  if (body.added > 0 || (body.data.goal && !loadBody().goal)) saveBody(body.data);
+  if (body.added > 0 || body.bodyFatAdded > 0 || (body.data.goal && !loadBody().goal)) saveBody(body.data);
 
-  return { sessionsAdded: incoming.length, routinesAdded: newRoutines.length, weighInsAdded: body.added };
+  return { sessionsAdded: incoming.length, routinesAdded: newRoutines.length, weighInsAdded: body.added, bodyFatAdded: body.bodyFatAdded };
 }
 
 /** One row per set, for Excel / Google Sheets. */

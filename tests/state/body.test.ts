@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
   addEntry,
+  addBodyFatEntry,
   bmi,
   estimatedGoalDate,
   formatWeight,
   goalProgress,
   mergeBody,
+  removeBodyFatEntry,
+  isValidBodyFatEntry,
   paceCheck,
   suggestedTargetDate,
   trendSeries,
@@ -36,6 +39,35 @@ describe('goal progress', () => {
     const m: BodyGoal = { type: 'maintain', startWeightKg: 75, goalWeightKg: 75, startDate: '2026-09-01' };
     expect(goalProgress(m, 76).reached).toBe(true);
     expect(goalProgress(m, 78).reached).toBe(false);
+  });
+});
+
+describe('dated body-fat estimates', () => {
+  const base: BodyData = { unit: 'kg', goal: null, entries: [] };
+  const visual = { id: 'bf-a', date: '2026-12-20', reference: 'female' as const, rangeIndex: 2 };
+
+  it('keeps a visual range and optional measured percentage as separate values', () => {
+    const first = addBodyFatEntry(base, visual);
+    const updated = addBodyFatEntry(first, { ...visual, id: 'bf-b', measuredPercent: 28.4 });
+    expect(updated.bodyFatEntries).toEqual([{ ...visual, id: 'bf-b', measuredPercent: 28.4 }]);
+    expect(removeBodyFatEntry(updated, 'bf-b').bodyFatEntries).toEqual([]);
+  });
+
+  it('rejects invalid percentages and range indexes', () => {
+    expect(isValidBodyFatEntry({ ...visual, measuredPercent: 101 })).toBe(false);
+    expect(isValidBodyFatEntry({ ...visual, rangeIndex: 6 })).toBe(false);
+    expect(() => addBodyFatEntry(base, { ...visual, measuredPercent: 0 })).toThrow();
+  });
+
+  it('merges dated estimates from a backup without overwriting local dates', () => {
+    const local = addBodyFatEntry(base, visual);
+    const incoming = { bodyFatEntries: [
+      { ...visual, id: 'duplicate', measuredPercent: 23 },
+      { ...visual, id: 'new', date: '2026-12-21', measuredPercent: 24 },
+    ] };
+    const merged = mergeBody(local, incoming);
+    expect(merged.bodyFatAdded).toBe(1);
+    expect(merged.data.bodyFatEntries?.map((e) => e.id)).toEqual(['bf-a', 'new']);
   });
 });
 

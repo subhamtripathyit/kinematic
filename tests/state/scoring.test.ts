@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { scoreRep } from '../../src/engine/exercises/createAnalyzer';
 import { formScore, totalStats } from '../../src/state/session';
 import { exportBackup, importBackup, loadHistory, saveSession } from '../../src/state/history';
+import { addBodyFatEntry, loadBody, saveBody } from '../../src/state/body';
 import type { SessionSummary } from '../../src/state/session';
 
 describe('form score', () => {
@@ -59,6 +60,17 @@ describe('backup', () => {
     localStorage.removeItem('kinematic.history.v1');
     expect(importBackup(text).sessionsAdded).toBe(1);
     expect(loadHistory()).toHaveLength(1);
+  });
+
+  it('restores body-fat entries even when a backup has no weigh-ins', () => {
+    saveBody(addBodyFatEntry(loadBody(), {
+      id: 'fat-1', date: '2026-12-21', reference: 'male', rangeIndex: 2, measuredPercent: 18.5,
+    }));
+    const backup = exportBackup();
+    localStorage.removeItem('kinematic.body.v1');
+    expect(importBackup(backup).bodyFatAdded).toBe(1);
+    expect(loadBody().bodyFatEntries?.[0]?.measuredPercent).toBe(18.5);
+    expect(importBackup(backup).bodyFatAdded).toBe(0);
   });
 
   it('rejects files that are not backups', () => {

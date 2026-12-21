@@ -30,10 +30,25 @@ export interface WeightEntry {
   weightKg: number;
 }
 
+export type BodyFatReference = 'male' | 'female';
+
+/** A visual band is stored separately from any percentage the user entered. */
+export interface BodyFatEntry {
+  id: string;
+  /** YYYY-MM-DD */
+  date: string;
+  reference: BodyFatReference;
+  /** Index of one of the six illustrated ranges for the selected reference. */
+  rangeIndex: number;
+  measuredPercent?: number;
+}
+
 export interface BodyData {
   unit: WeightUnit;
   goal: BodyGoal | null;
   entries: WeightEntry[];
+  /** Optional for compatibility with body data saved before this feature. */
+  bodyFatEntries?: BodyFatEntry[];
 }
 
 const KEY = 'kinematic.body.v1';
@@ -92,13 +107,23 @@ const daysBetween = (a: string, b: string) => Math.round((parseDay(b).getTime() 
 
 // ---------- storage ----------
 
-const EMPTY: BodyData = { unit: 'kg', goal: null, entries: [] };
+const EMPTY: BodyData = { unit: 'kg', goal: null, entries: [], bodyFatEntries: [] };
+
+/** Reject malformed imported values instead of displaying them as measurements. */
+export function isValidBodyFatEntry(value: unknown): value is BodyFatEntry {
+  if (!value || typeof value !== 'object') return false;
+  const e = value as Partial<BodyFatEntry>;
+  return typeof e.id === 'string' && typeof e.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date)
+    && (e.reference === 'male' || e.reference === 'female')
+    && Number.isInteger(e.rangeIndex) && e.rangeIndex! >= 0 && e.rangeIndex! < 6
+    && (e.measuredPercent === undefined || (Number.isFinite(e.measuredPercent) && e.measuredPercent! > 0 && e.measuredPercent! < 100));
+}
 
 /** Read saved goals and weigh-ins, falling back to initial data when unavailable. */
 export function loadBody(): BodyData {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return { ...EMPTY, entries: [] };
+    if (!raw) return { ...EMPTY, entries: [], bodyFatEntries: [] };
     const d = JSON.parse(raw) as Partial<BodyData>;
     return {
       unit: d.unit === 'lb' ? 'lb' : 'kg',
@@ -106,9 +131,10 @@ export function loadBody(): BodyData {
       entries: Array.isArray(d.entries)
         ? d.entries.filter((e) => e && typeof e.date === 'string' && typeof e.weightKg === 'number')
         : [],
+      bodyFatEntries: Array.isArray(d.bodyFatEntries) ? d.bodyFatEntries.filter(isValidBodyFatEntry) : [],
     };
   } catch {
-    return { ...EMPTY, entries: [] };
+    return { ...EMPTY, entries: [], bodyFatEntries: [] };
   }
 }
 
@@ -122,19 +148,39 @@ export function saveBody(data: BodyData): boolean {
   }
 }
 
-/** Merge a backup into what's here: keep the local goal if there is one; add entries for dates we don't have. */
-export function mergeBody(local: BodyData, incoming: Partial<BodyData> | undefined): { data: BodyData; added: number } {
-  if (!incoming || !Array.isArray(incoming.entries)) return { data: local, added: 0 };
+/** Merge dated data from a backup. Local entries win when both have the same date. */
+export function mergeBody(local: BodyData, incoming: Partial<BodyData> | undefined): { data: BodyData; added: number; bodyFatAdded: number } {
+  if (!incoming) return { data: local, added: 0, bodyFatAdded: 0 };
   const have = new Set(local.entries.map((e) => e.date));
-  const add = incoming.entries.filter((e) => e && typeof e.weightKg === 'number' && typeof e.date === 'string' && !have.has(e.date));
+  const add = (Array.isArray(incoming.entries) ? incoming.entries : []).filter((e) => e && typeof e.weightKg === 'number' && typeof e.date === 'string' && !have.has(e.date));
+  const fatHave = new Set((local.bodyFatEntries ?? []).map((e) => e.date));
+  const fatAdd = (Array.isArray(incoming.bodyFatEntries) ? incoming.bodyFatEntries : [])
+    .filter((e) => isValidBodyFatEntry(e) && !fatHave.has(e.date));
   return {
     data: {
       unit: local.goal ? local.unit : incoming.unit === 'lb' ? 'lb' : local.unit,
       goal: local.goal ?? incoming.goal ?? null,
       entries: sortEntries([...local.entries, ...add]),
+      bodyFatEntries: [...(local.bodyFatEntries ?? []), ...fatAdd].sort((a, b) => a.date.localeCompare(b.date)),
     },
     added: add.length,
+    bodyFatAdded: fatAdd.length,
   };
+}
+
+/** Save one visual estimate per date. A later entry for that date replaces it. */
+export function addBodyFatEntry(data: BodyData, entry: BodyFatEntry): BodyData {
+  if (!isValidBodyFatEntry(entry)) throw new Error('Invalid body-fat entry');
+  return {
+    ...data,
+    bodyFatEntries: [...(data.bodyFatEntries ?? []).filter((e) => e.date !== entry.date), entry]
+      .sort((a, b) => a.date.localeCompare(b.date)),
+  };
+}
+
+/** Remove one dated estimate without changing weigh-ins. */
+export function removeBodyFatEntry(data: BodyData, id: string): BodyData {
+  return { ...data, bodyFatEntries: (data.bodyFatEntries ?? []).filter((e) => e.id !== id) };
 }
 
 // ---------- entries ----------
