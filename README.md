@@ -9,7 +9,7 @@ on your device: your video is never uploaded.
 Live: https://kinematic-one.vercel.app
 
 Features:
-- 18 exercises: 15 counted (reps) + 3 timed holds (plank, side plank, wall sit)
+- 27 exercises: 24 counted by reps and 3 timed holds (plank, side plank, wall sit), including bodyweight and gym exercises
 - Live form feedback and a form score for every rep; left/right counting for lunges, curls and mountain climbers
 - Smart judging: reps only count in the right body position; camera glitches and hidden limbs are ignored
 - Voice coach in English and Hindi (whole app switches language)
@@ -18,8 +18,9 @@ Features:
 - Routines with 6 levels (absolute beginner → athlete): deeper reps and stricter form as the level goes up, plus routines recommended for your level
 - "How to do it" demo for every exercise
 - Record session: video with skeleton, reps, angles and tips drawn on it (optional sound), downloaded to your device
-- Body tracking: weight goal, healthy-pace check, BMI, estimated goal date
-- History: streaks, weekly goal, badges, progress charts, personal bests
+- Built-in and custom routines with an estimated calorie total on the routine summary, including when you end early
+- Body tracking: weight goal, pace check, BMI, estimated goal date, dated body-fat entries, and optional measured body-fat percentage
+- History: streaks, weekly goal, badges, workout and body-fat progress charts, personal bests
 - Backup / import, CSV export and a PDF workout log
 - Built for phones: count and tips on the video, screen stays on, thumb-sized buttons
 - Debug panel for tuning (press D on the workout screen, laptop)
@@ -37,6 +38,15 @@ Exercises, grouped by body part:
 | Arms | Bicep curl |
 | Core | Crunch, Sit-up, Hanging knee raise, Plank (timed), Side plank (timed) |
 | Full body / Cardio | Jumping jacks, Mountain climbers |
+| Gym / equipment | Weighted squat, Leg extension, Dumbbell row, Barbell curl, Hammer curl, Chin-ups, Overhead tricep extension, Tricep rope pushdown, Tricep rod pushdown |
+
+## Body tracking and estimates
+
+In **Body**, set a weight goal and log weigh-ins. The body-fat section lets you choose male or female reference illustrations, pick one of six broad visual ranges, and optionally enter a percentage you have measured. Each entry is saved with a date. You can review or delete entries in Body and see their trend in **History**. Visual choices appear as ranges on the chart, while entered percentages appear as points. Body data is saved in this browser and included in JSON backups.
+
+The illustrations are examples. Appearance varies between people, and selecting a picture does not measure body fat or diagnose a health condition. An entered percentage is shown separately from the visual range.
+
+Routine summaries show **estimated calories** using fixed demo rates per completed rep or second held with good form. Partial reps and rest time add nothing. These numbers do not account for body size or individual effort, so they are illustrative estimates rather than personal calorie measurements.
 
 ## Run it
 
@@ -50,10 +60,12 @@ npm run dev
 Open http://localhost:5173 in Chrome, Edge or Safari and allow camera access.
 The first load needs internet (it downloads the MediaPipe pose model, ~5 MB).
 
+Authentication is optional. To enable Supabase sign-in, copy `.env.example` to `.env` and set the public project URL and publishable key. Workout and body records are currently stored in browser storage even when sign-in is enabled.
+
 Other commands:
 
 ```bash
-npm test            # unit tests (counting, judging for all exercises, levels, body, history)
+npm test            # unit tests (counting, judging, routines, body tracking, history)
 npm run typecheck   # TypeScript check
 npm run build       # production build into dist/
 ```
@@ -76,7 +88,7 @@ src/
   i18n/              translations (Hindi); English text is the key
   ui/
     screens/           Picker, Setup, Workout, Summary, Routines, History
-    body/              body weight goal + tracking
+    body/              weight tracking, body-fat illustrations, and charts
     components/        shared pieces (rep counter, pickers, level picker, recording...)
     demo/              "How to do it" animations
   state/
@@ -85,7 +97,9 @@ src/
     history.ts         saved workouts (localStorage)
     settings.ts        voice, camera, level, language, last plan per exercise
     routines.ts        built-in routines + scaling to a level
-    body.ts            weight goal and entries
+    body.ts            weight goal, weigh-ins, and dated body-fat entries
+    bodyFat.ts         labels and bounds for visual body-fat ranges
+    calories.ts        illustrative routine calorie calculation
   styles/            global CSS + variables
 tests/              unit tests (engine + state)
 ```
