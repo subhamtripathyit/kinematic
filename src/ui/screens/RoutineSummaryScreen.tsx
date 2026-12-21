@@ -1,4 +1,5 @@
 import { formScore, describePlan, describeStats, formatDuration, hasProgress, type SessionSummary } from '../../state/session';
+import { estimateRoutineCalories } from '../../state/calories';
 import { t } from '../../i18n';
 import type { Badge } from '../../state/badges';
 import { Celebrations } from '../components/Celebrations';
@@ -31,6 +32,7 @@ export function RoutineSummaryScreen({
   const totalSec = results.reduce((sum, r) => sum + r.durationSec, 0);
   const scores = done.map((r) => formScore(r.kind, r.totals)).filter((s): s is number => s !== null);
   const avgScore = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+  const estimatedCalories = estimateRoutineCalories(results).toFixed(1);
 
   return (
     <section className={styles.card}>
@@ -65,6 +67,10 @@ export function RoutineSummaryScreen({
         <div className={styles.stat}>
           <span className={styles.value}>{formatDuration(totalSec)}</span>
           <span className={styles.label}>{t('Exercise time')}</span>
+        </div>
+        <div className={styles.stat}>
+          <span className={styles.value}>{estimatedCalories} kcal</span>
+          <span className={styles.label}>{t('Estimated calories')}</span>
         </div>
       </div>
 

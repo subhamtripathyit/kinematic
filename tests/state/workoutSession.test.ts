@@ -50,6 +50,20 @@ describe('WorkoutSession', () => {
     expect(s.results).toHaveLength(0);
   });
 
+  it('keeps credited hold time when a routine ends during a set', () => {
+    const s = new WorkoutSession({ mode: 'plan', sets: 2, target: 30, restSec: 20 }, 'hold');
+    s.finishEarly(stats(0, 12_500));
+    expect(s.results).toHaveLength(1);
+    expect(totalStats(s.results).holdMs).toBe(12_500);
+  });
+
+  it('does not duplicate a completed set when ending during rest', () => {
+    const s = new WorkoutSession({ mode: 'plan', sets: 2, target: 3, restSec: 20 }, 'reps');
+    s.completeSet(stats(3), 0);
+    s.finishEarly(stats(3));
+    expect(s.results.map((set) => set.stats.reps)).toEqual([3]);
+  });
+
   it('free mode never ends on its own; rest counts up until you start the next set', () => {
     const s = new WorkoutSession({ mode: 'free', sets: 3, target: 10, restSec: 0 }, 'reps');
     expect(s.updateWorking(stats(50), 0)).toBeNull();

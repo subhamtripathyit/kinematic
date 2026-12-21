@@ -30,6 +30,8 @@ interface Props {
   onToggleVoice: () => void;
   onBack: () => void;
   onFinish: (sets: SetResult[], startedAt: number) => void;
+  /** Routines: end early and pass along any progress in the current set. */
+  onEndEarly?: (sets: SetResult[], startedAt: number) => void;
   /** Routines: e.g. "Leg day · exercise 2 of 4" */
   contextLabel?: string;
   /** Label for the end button (default "End workout") */
@@ -75,6 +77,7 @@ interface SessionView {
 interface Actions {
   finishSet: () => void;
   endWorkout: () => void;
+  endEarly: () => void;
   skipRest: () => void;
   adjustRest: (deltaSec: number) => void;
   skipCountdown: () => void;
@@ -90,6 +93,7 @@ export function WorkoutScreen({
   onToggleVoice,
   onBack,
   onFinish,
+  onEndEarly,
   contextLabel,
   endLabel,
   backLabel,
@@ -110,6 +114,7 @@ export function WorkoutScreen({
   const startedAtRef = useRef(Date.now());
   const actionsRef = useRef<Actions | null>(null);
   const onFinishRef = useRef(onFinish);
+  const onEndEarlyRef = useRef(onEndEarly);
   const onToggleVoiceRef = useRef(onToggleVoice);
   const free = plan.mode === 'free';
   const [voice] = useState(() => new VoiceCoach(voiceEnabled));
@@ -143,6 +148,7 @@ export function WorkoutScreen({
 
   useEffect(() => {
     onFinishRef.current = onFinish;
+    onEndEarlyRef.current = onEndEarly;
     onToggleVoiceRef.current = onToggleVoice;
   });
 
@@ -264,11 +270,11 @@ export function WorkoutScreen({
     };
 
     // Stop the frame loop and finalize this workout only once.
-    const finish = () => {
+    const finish = (callback = onFinishRef.current) => {
       if (finished) return;
       finished = true;
       cancelAnimationFrame(rafId);
-      onFinishRef.current(session.results, startedAtRef.current);
+      callback(session.results, startedAtRef.current);
     };
 
     // Translate session events into screen transitions and coaching cues.
@@ -323,6 +329,10 @@ export function WorkoutScreen({
       endWorkout: () => {
         session.finishEarly(statsRef.current);
         finish();
+      },
+      endEarly: () => {
+        session.finishEarly(statsRef.current);
+        finish(onEndEarlyRef.current ?? onFinishRef.current);
       },
       skipRest: () => {
         restSkipped = true;
@@ -548,6 +558,10 @@ export function WorkoutScreen({
 
   const running = status === 'running';
   const resting = running && view.phase === 'resting';
+  const back = () => {
+    if (onEndEarly && actionsRef.current) actionsRef.current.endEarly();
+    else onBack();
+  };
   // keep the phone screen on during the workout
   useWakeLock(status !== 'error');
 
@@ -599,7 +613,7 @@ export function WorkoutScreen({
         {status === 'error' && (
           <div className={styles.overlay}>
             <p>{error ? t(error) : ''}</p>
-            <button className="btn-secondary" onClick={onBack}>
+            <button className="btn-secondary" onClick={back}>
               {t('Back')}
             </button>
           </div>
@@ -721,7 +735,7 @@ export function WorkoutScreen({
             {endLabel ?? t('End workout')}
           </button>
         </div>
-        <button className={styles.linkButton} onClick={onBack}>
+        <button className={styles.linkButton} onClick={back}>
           {backLabel ?? t('Change settings')}
         </button>
         <p className={`${styles.keys} ${styles.hideOnPhone}`}>Shortcuts: M = mute, D = debug panel</p>

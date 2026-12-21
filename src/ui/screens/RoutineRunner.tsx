@@ -16,6 +16,7 @@ import setupStyles from './SetupScreen.module.css';
 import type { StartMode } from '../../state/settings';
 import type { Routine } from '../../state/routines';
 import { buildSummary, describePlan, formatDuration, hasProgress, type SessionSummary } from '../../state/session';
+import type { SetResult } from '../../state/workoutSession';
 import { bestSetValue, loadHistory } from '../../state/history';
 import { WorkoutScreen } from './WorkoutScreen';
 import styles from './RoutineRunner.module.css';
@@ -92,6 +93,25 @@ export function RoutineRunner({
   if (!step) return null;
   const def = getExercise(step.exerciseId);
 
+  const finishExercise = (sets: SetResult[], startedAt: number, endedEarly: boolean) => {
+    const summary = buildSummary(
+      { id: def.id, name: def.name, kind: exerciseKind(def) },
+      step.plan,
+      startedAt,
+      sets,
+      { id: routine.id, name: routine.name },
+    );
+    const progressed = hasProgress(summary.totals);
+    if (progressed) onExerciseDone(summary);
+    const latest = progressed || !endedEarly ? [...results, summary] : results;
+    if (endedEarly) {
+      onFinish(latest, false);
+      return;
+    }
+    setResults(latest);
+    goNext(latest);
+  };
+
   if (phase === 'up-next') {
     return (
       <UpNext
@@ -139,19 +159,8 @@ export function RoutineRunner({
       endLabel={index + 1 >= total ? t('Finish routine') : t('Finish exercise')}
       backLabel={t('End routine')}
       onBack={() => onFinish(results, false)}
-      onFinish={(sets, startedAt) => {
-        const summary = buildSummary(
-          { id: def.id, name: def.name, kind: exerciseKind(def) },
-          step.plan,
-          startedAt,
-          sets,
-          { id: routine.id, name: routine.name },
-        );
-        if (hasProgress(summary.totals)) onExerciseDone(summary);
-        const latest = [...results, summary];
-        setResults(latest);
-        goNext(latest);
-      }}
+      onEndEarly={(sets, startedAt) => finishExercise(sets, startedAt, true)}
+      onFinish={(sets, startedAt) => finishExercise(sets, startedAt, false)}
     />
   );
 }

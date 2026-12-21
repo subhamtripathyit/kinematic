@@ -114,6 +114,7 @@ export const HI: Record<string, string> = {
   "Enter a weight between {min} and {max}.": "{min} और {max} के बीच वज़न डालें।",
   "Enter your current weight ({min} – {max}).": "अपना मौजूदा वज़न डालें ({min} – {max})।",
   "Estimated goal date": "लक्ष्य तक पहुँचने की अनुमानित तारीख",
+  "Estimated calories": "अनुमानित कैलोरी",
   "Every rep is counted, with no limit.": "हर रेप गिना जाएगा, कोई सीमा नहीं।",
   "Exercise": "एक्सरसाइज़",
   "Exercise time": "एक्सरसाइज़ का समय",
