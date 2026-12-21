@@ -6,6 +6,7 @@ import { ProgressChart, type ChartPoint } from '../components/ProgressChart';
 import { ProgressOverview } from '../components/ProgressOverview';
 import { PrintLog } from '../components/PrintLog';
 import { loadBody } from '../../state/body';
+import { BodyFatChart } from '../body/BodyFatChart';
 import styles from './HistoryScreen.module.css';
 
 type Metric = 'total' | 'best' | 'score';
@@ -36,6 +37,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 /** Past workouts, progress chart, personal bests and backup, all saved in this browser. */
 export function HistoryScreen({ onStart, onImported, weeklyGoal, onWeeklyGoalChange }: Props) {
   const [history, setHistory] = useState(() => loadHistory());
+  const [bodyFatEntries, setBodyFatEntries] = useState(() => loadBody().bodyFatEntries ?? []);
   const [filter, setFilter] = useState('all');
   const [confirming, setConfirming] = useState(false);
   const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null);
@@ -68,16 +70,18 @@ export function HistoryScreen({ onStart, onImported, weeklyGoal, onWeeklyGoalCha
   // Read a selected backup file and report the import result.
   const onImportFile = async (file: File) => {
     try {
-      const { sessionsAdded, routinesAdded, weighInsAdded } = importBackup(await file.text());
+      const { sessionsAdded, routinesAdded, weighInsAdded, bodyFatAdded } = importBackup(await file.text());
       const updated = loadHistory();
       setHistory(updated);
+      setBodyFatEntries(loadBody().bodyFatEntries ?? []);
       if (!chartExercise && updated[0]) setChartExercise(updated[0].exerciseId);
       onImported();
       setMessage({
-        text: t('Backup restored: {w} workouts, {r} routines and {b} weigh-ins added.', {
+        text: t('Backup restored: {w} workouts, {r} routines, {b} weigh-ins and {f} body-fat entries added.', {
           w: sessionsAdded,
           r: routinesAdded,
           b: weighInsAdded,
+          f: bodyFatAdded,
         }),
       });
     } catch (err) {
@@ -133,6 +137,10 @@ export function HistoryScreen({ onStart, onImported, weeklyGoal, onWeeklyGoalCha
         <div className={styles.fullWidth}>
           <ProgressOverview history={history} weeklyGoal={weeklyGoal} onWeeklyGoalChange={onWeeklyGoalChange} />
         </div>
+        <div className={styles.fullWidth}>
+          <h2 className={styles.subtitle}>{t('Body-fat progress')}</h2>
+          <BodyFatChart entries={bodyFatEntries} />
+        </div>
         <p className={styles.muted}>{t('Have a backup from another browser or device?')}</p>
         {backupControls}
         {message && <p className={message.error ? styles.error : styles.success}>{message.text}</p>}
@@ -158,6 +166,11 @@ export function HistoryScreen({ onStart, onImported, weeklyGoal, onWeeklyGoalCha
       </p>
 
       <ProgressOverview history={history} weeklyGoal={weeklyGoal} onWeeklyGoalChange={onWeeklyGoalChange} />
+
+      <div>
+        <h2 className={styles.subtitle}>{t('Body-fat progress')}</h2>
+        <BodyFatChart entries={bodyFatEntries} />
+      </div>
 
       <div>
         <div className={styles.listHeader}>

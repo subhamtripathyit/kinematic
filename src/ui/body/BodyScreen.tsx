@@ -29,6 +29,7 @@ import {
 import { loadHistory } from '../../state/history';
 import { trainingDays } from '../../state/progress';
 import { GoalSetup } from './GoalSetup';
+import { BodyFatSection } from './BodyFatSection';
 import { WeightChart } from './WeightChart';
 import styles from './Body.module.css';
 
@@ -75,13 +76,16 @@ export function BodyScreen() {
 
   if (!goal || editingGoal) {
     return (
-      <GoalSetup
-        unit={unit}
-        initial={goal}
-        currentKg={currentWeight(data)}
-        onSave={saveGoal}
-        onCancel={goal ? () => setEditingGoal(false) : undefined}
-      />
+      <section className={styles.screen}>
+        <GoalSetup
+          unit={unit}
+          initial={goal}
+          currentKg={currentWeight(data)}
+          onSave={saveGoal}
+          onCancel={goal ? () => setEditingGoal(false) : undefined}
+        />
+        <BodyFatSection data={data} onChange={update} />
+      </section>
     );
   }
 
@@ -192,6 +196,8 @@ export function BodyScreen() {
         )}
       </div>
 
+      <BodyFatSection data={data} onChange={update} />
+
       {/* add weight */}
       <div className={styles.addCard}>
         <h2 className={styles.subtitle}>{t('Log your weight')}</h2>
@@ -297,11 +303,11 @@ export function BodyScreen() {
       <div>
         {confirmReset ? (
           <div className={styles.confirm}>
-            <span>{t("Delete your goal and all weigh-ins? This can't be undone (export a backup in History first).")}</span>
+            <span>{t("Delete your goal, all weigh-ins, and body-fat entries? This can't be undone (export a backup in History first).")}</span>
             <button
               className="btn-secondary"
               onClick={() => {
-                update({ unit, goal: null, entries: [] });
+                update({ unit, goal: null, entries: [], bodyFatEntries: [] });
                 setConfirmReset(false);
               }}
             >
