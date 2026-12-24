@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { t } from '../../i18n';
 import { addBodyFatEntry, removeBodyFatEntry, todayKey, type BodyData, type BodyFatReference } from '../../state/body';
 import { BODY_FAT_RANGES, bodyFatRange } from '../../state/bodyFat';
-import maleSheet from '../../../docs/body-fat-review/male-reference-draft.png';
-import femaleSheet from '../../../docs/body-fat-review/female-reference-draft.png';
 import styles from './BodyFatSection.module.css';
+
+const maleSheet = '/body-fat-male-reference.png';
+const femaleSheet = '/body-fat-female-reference.png';
 
 interface Props {
   data: BodyData;
