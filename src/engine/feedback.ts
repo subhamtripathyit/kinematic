@@ -1,3 +1,4 @@
+/** Keeps live coaching messages stable as pose measurements change. */
 import type { Feedback } from './types';
 
 /**

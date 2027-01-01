@@ -1,3 +1,4 @@
+/** Defines squat movement, counting thresholds, and form checks. */
 import { heelLifted, onFeet, torsoElevation } from './helpers';
 import { angleAt, leanFromVerticalDeg } from '../geometry';
 import type { RepDefinition } from './createAnalyzer';

@@ -1,3 +1,4 @@
+/** Defines the body-part categories used to group exercises. */
 export type Category = 'legs' | 'chest' | 'back' | 'shoulders' | 'arms' | 'core' | 'cardio';
 
 /** Order here = order shown in the picker. */

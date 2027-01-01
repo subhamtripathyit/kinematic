@@ -1,3 +1,4 @@
+/** Defines sit-up movement, counting thresholds, and form checks. */
 import { angleAt, elevationDeg, isVisible } from '../geometry';
 import { kneesUp } from './helpers';
 import type { RepDefinition } from './createAnalyzer';

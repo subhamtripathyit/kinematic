@@ -1,3 +1,4 @@
+/** Loads MediaPipe and converts each video frame into pose landmarks. */
 import { FilesetResolver, PoseLandmarker } from '@mediapipe/tasks-vision';
 import type { PoseFrame } from './types';
 

@@ -1,3 +1,4 @@
+/** Defines crunch movement, counting thresholds, and form checks. */
 import { elevationDeg } from '../geometry';
 import { kneesUp } from './helpers';
 import type { RepDefinition } from './createAnalyzer';

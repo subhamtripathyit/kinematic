@@ -1,3 +1,4 @@
+/** Defines glute bridge movement, counting thresholds, and form checks. */
 import { angleAt, isVisible } from '../geometry';
 import { hipOffsetFromLine, kneesUp, torsoElevation } from './helpers';
 import type { RepDefinition } from './createAnalyzer';

@@ -1,3 +1,4 @@
+/** Defines shoulder press movement, counting thresholds, and form checks. */
 import { angleAt } from '../geometry';
 import type { RepDefinition } from './createAnalyzer';
 import { minOverSides, sideDifference, torsoElevation } from './helpers';

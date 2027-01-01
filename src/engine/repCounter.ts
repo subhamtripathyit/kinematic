@@ -1,3 +1,4 @@
+/** Tracks movement phases and emits full or partial rep events. */
 export type RepEvent = 'rep' | 'partial' | null;
 
 /** rest = start position, moving = going toward the hard part, active = full range reached */

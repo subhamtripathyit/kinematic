@@ -1,3 +1,4 @@
+/** Speaks workout counts and coaching cues through browser speech synthesis. */
 import { speechLang } from '../i18n';
 
 /**

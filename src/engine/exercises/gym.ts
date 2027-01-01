@@ -1,3 +1,4 @@
+/** Defines the playable equipment-based gym exercises and their form rules. */
 import { angleAt, isVisible, leanFromVerticalDeg } from '../geometry';
 import { LM } from '../landmarks';
 import type { Landmark } from '../types';

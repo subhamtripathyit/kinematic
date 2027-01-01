@@ -1,3 +1,4 @@
+/** Provides pose-angle calculations, visibility checks, and smoothing helpers. */
 import type { Landmark } from './types';
 import { LEFT_SIDE, RIGHT_SIDE, type Side } from './landmarks';
 

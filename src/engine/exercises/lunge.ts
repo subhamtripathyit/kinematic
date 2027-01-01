@@ -1,3 +1,4 @@
+/** Defines lunge movement, side attribution, and form checks. */
 import { angleAt, isVisible, leanFromVerticalDeg } from '../geometry';
 import type { Side } from '../landmarks';
 import type { Landmark } from '../types';

@@ -1,3 +1,4 @@
+/** Defines pull-up movement, counting thresholds, and form checks. */
 import { hanging, sideDifference } from './helpers';
 import { angleAt } from '../geometry';
 import { LM } from '../landmarks';

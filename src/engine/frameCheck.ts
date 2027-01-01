@@ -1,3 +1,4 @@
+/** Checks whether required body parts and camera orientation are suitable for judging. */
 import type { Feedback, Landmark } from './types';
 import { isVisible } from './geometry';
 

@@ -1,3 +1,4 @@
+/** Defines shared pose, feedback, statistics, and analyzer interfaces. */
 import type { RepPhase } from './repCounter';
 import type { Side } from './landmarks';
 

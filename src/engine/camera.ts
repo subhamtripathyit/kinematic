@@ -1,3 +1,4 @@
+/** Opens and configures the device camera for workout video. */
 /** 'user' = front (selfie) camera, 'environment' = back camera. */
 export type CameraFacing = 'user' | 'environment';
 

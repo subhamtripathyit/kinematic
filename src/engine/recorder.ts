@@ -1,3 +1,4 @@
+/** Records workout video with skeleton and coaching overlays. */
 import { POSE_CONNECTIONS } from './landmarks';
 import type { PoseFrame } from './types';
 

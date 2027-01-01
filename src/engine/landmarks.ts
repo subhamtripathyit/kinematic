@@ -1,3 +1,4 @@
+/** Names MediaPipe landmarks and maps joints for the selected body side. */
 /** MediaPipe Pose landmark indices we use. Full list: 33 points. */
 export const LM = {
   NOSE: 0,

@@ -1,3 +1,4 @@
+/** Defines push-up movement, counting thresholds, and form checks. */
 import { angleAt } from '../geometry';
 import { bodyHorizontal } from './helpers';
 import type { RepDefinition } from './createAnalyzer';

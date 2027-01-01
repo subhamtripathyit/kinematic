@@ -1,3 +1,4 @@
+/** Defines hanging knee raise movement, counting thresholds, and form checks. */
 import { angleAt, leanFromVerticalDeg } from '../geometry';
 import { hanging, torsoElevation } from './helpers';
 import type { RepDefinition } from './createAnalyzer';

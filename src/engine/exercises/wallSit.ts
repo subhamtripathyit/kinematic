@@ -1,3 +1,4 @@
+/** Defines wall sit position and form checks for timed holds. */
 import { angleAt, leanFromVerticalDeg } from '../geometry';
 import type { HoldDefinition } from './createAnalyzer';
 

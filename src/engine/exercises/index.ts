@@ -1,3 +1,4 @@
+/** Registers playable exercises and exposes their definitions and analyzers. */
 import { barbellCurl, chinUps, dumbbellRow, hammerCurl, legExtension, overheadTricepExtension, rodPushdown, ropePushdown, weightedSquat } from './gym';
 import type { ExerciseAnalyzer } from '../types';
 import {

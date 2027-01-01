@@ -1,3 +1,4 @@
+/** Draws detected pose landmarks and connections over the camera feed. */
 import type { PoseFrame } from './types';
 import { POSE_CONNECTIONS } from './landmarks';
 

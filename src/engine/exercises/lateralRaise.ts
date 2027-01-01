@@ -1,3 +1,4 @@
+/** Defines lateral raise movement, counting thresholds, and form checks. */
 import { angleAt } from '../geometry';
 import type { RepDefinition } from './createAnalyzer';
 import { maxOverSides, minOverSides, sideDifference, torsoElevation } from './helpers';

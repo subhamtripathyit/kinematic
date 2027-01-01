@@ -1,3 +1,4 @@
+/** Defines jumping jack movement, counting thresholds, and form checks. */
 import { angleAt } from '../geometry';
 import { LM } from '../landmarks';
 import type { RepDefinition } from './createAnalyzer';

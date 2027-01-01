@@ -1,3 +1,4 @@
+/** Defines dip movement, counting thresholds, and form checks. */
 import { angleAt, leanFromVerticalDeg } from '../geometry';
 import { torsoElevation } from './helpers';
 import type { RepDefinition } from './createAnalyzer';

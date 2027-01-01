@@ -1,3 +1,4 @@
+/** Defines bicep curl movement, counting thresholds, and form checks. */
 import { angleAt, leanFromVerticalDeg } from '../geometry';
 import type { RepDefinition } from './createAnalyzer';
 import { maxOverSides, minOverTrustedSides, torsoElevation } from './helpers';

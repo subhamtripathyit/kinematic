@@ -1,3 +1,4 @@
+/** Builds rep and timed-hold analyzers from exercise definitions. */
 import type {
   AnalyzerResult,
   CameraView,

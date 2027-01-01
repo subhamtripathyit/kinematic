@@ -1,3 +1,4 @@
+/** Shares the camera stream and pose model across workout screens. */
 import { attachStream, openCamera, stopCamera, type CameraFacing } from './camera';
 import { createPoseEngine, type PoseEngine } from './pose';
 

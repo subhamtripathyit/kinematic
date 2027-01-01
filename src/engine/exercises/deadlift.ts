@@ -1,3 +1,4 @@
+/** Defines Romanian deadlift movement, counting thresholds, and form checks. */
 import { angleAt } from '../geometry';
 import { onFeet } from './helpers';
 import type { RepDefinition } from './createAnalyzer';

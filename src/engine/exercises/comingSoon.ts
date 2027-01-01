@@ -1,3 +1,4 @@
+/** Lists gym exercises shown in the picker that are not playable yet. */
 import type { Category } from './categories';
 
 /**

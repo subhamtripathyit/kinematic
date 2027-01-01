@@ -1,3 +1,4 @@
+/** Defines mountain climber movement, side attribution, and form checks. */
 import { angleAt } from '../geometry';
 import type { RepDefinition } from './createAnalyzer';
 import { maxOverSides, minOverTrustedSides, torsoElevation } from './helpers';

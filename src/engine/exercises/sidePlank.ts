@@ -1,3 +1,4 @@
+/** Defines side plank position and form checks for timed holds. */
 import { angleAt, elevationDeg } from '../geometry';
 import type { HoldDefinition } from './createAnalyzer';
 import { hipOffsetFromLine } from './helpers';

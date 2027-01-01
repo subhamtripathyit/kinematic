@@ -1,3 +1,4 @@
+/** Provides reusable body-position and joint-measurement checks for exercises. */
 import { elevationDeg, isVisible } from '../geometry';
 import { sideJoints, type Joints } from '../landmarks';
 import type { Landmark } from '../types';
