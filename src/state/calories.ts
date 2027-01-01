@@ -1,3 +1,4 @@
+/** Estimates illustrative routine calories from completed reps and timed holds. */
 import type { SessionSummary } from './session';
 
 /** Illustrative kcal per completed rep, or per second held in good form.

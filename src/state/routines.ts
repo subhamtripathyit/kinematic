@@ -1,3 +1,4 @@
+/** Defines built-in routines, level scaling, and custom routine storage. */
 import type { WorkoutPlan } from './workoutSession';
 import type { Level } from '../engine/exercises/levels';
 

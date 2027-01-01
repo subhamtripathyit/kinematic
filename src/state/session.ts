@@ -1,3 +1,4 @@
+/** Builds workout summaries and formats their statistics for display. */
 import type { ExerciseKind, ExerciseStats } from '../engine/types';
 import type { SetResult, WorkoutPlan } from './workoutSession';
 

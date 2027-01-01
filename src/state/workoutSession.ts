@@ -1,3 +1,4 @@
+/** Manages workout sets, targets, rest periods, and completion events. */
 import type { ExerciseKind, ExerciseStats } from '../engine/types';
 
 /**
