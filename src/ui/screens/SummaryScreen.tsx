@@ -1,3 +1,4 @@
+/** Shows results, achievements, and next actions after one exercise workout. */
 import { t } from '../../i18n';
 import {
   avgRepSeconds,

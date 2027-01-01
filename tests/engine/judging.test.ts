@@ -1,3 +1,4 @@
+/** Checks form-judging rules and rep-count safeguards. */
 import { describe, expect, it } from 'vitest';
 import { createAnalyzer } from '../../src/engine/exercises';
 import type { Landmark } from '../../src/engine/types';

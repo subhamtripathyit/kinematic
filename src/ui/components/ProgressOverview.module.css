@@ -1,3 +1,4 @@
+/* Styles the progress overview interface and responsive layout. */
 .wrap {
   display: flex;
   flex-direction: column;

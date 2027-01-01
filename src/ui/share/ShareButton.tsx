@@ -1,3 +1,4 @@
+/** Lets users create and share or download a workout summary card. */
 import { t } from '../../i18n';
 import { useState } from 'react';
 import { APP_URL, makeShareImage, shareOrDownload, type CardData } from './shareCard';

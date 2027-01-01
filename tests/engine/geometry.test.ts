@@ -1,3 +1,4 @@
+/** Checks angle, visibility, and pose geometry calculations. */
 import { describe, expect, it } from 'vitest';
 import { angleAt, elevationDeg, isVisible } from '../../src/engine/geometry';
 

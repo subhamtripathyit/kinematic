@@ -1,3 +1,4 @@
+/** Selects the app language and translates English UI strings. */
 import { HI } from './hi';
 
 /**

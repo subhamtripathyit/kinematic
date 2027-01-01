@@ -1,3 +1,4 @@
+/** Mounts Kinematic with global styles and the optional authentication gate. */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/variables.css';

@@ -1,3 +1,4 @@
+/** Collects a weight goal, height, starting weight, and display units. */
 import { useMemo, useState } from 'react';
 import { t } from '../../i18n';
 import {

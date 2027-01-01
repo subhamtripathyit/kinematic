@@ -1,3 +1,4 @@
+/** Summarizes a completed routine and its estimated calories and achievements. */
 import { formScore, describePlan, describeStats, formatDuration, hasProgress, type SessionSummary } from '../../state/session';
 import { estimateRoutineCalories } from '../../state/calories';
 import { t } from '../../i18n';

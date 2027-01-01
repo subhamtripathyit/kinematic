@@ -1,3 +1,4 @@
+/** Displays the current rep or hold count during a workout. */
 import styles from './RepCounter.module.css';
 import { t } from '../../i18n';
 

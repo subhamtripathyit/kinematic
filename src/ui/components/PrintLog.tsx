@@ -1,3 +1,4 @@
+/** Formats workout history as a printable log for PDF saving. */
 import { describePlan, formScore, formatDuration, type SessionSummary } from '../../state/session';
 import { currentWeight, formatChange, formatWeight, parseDay, sortEntries, type BodyData } from '../../state/body';
 import styles from './PrintLog.module.css';

@@ -1,3 +1,4 @@
+/* Styles the camera picker interface and responsive layout. */
 .wrap {
   display: flex;
   flex-direction: column;

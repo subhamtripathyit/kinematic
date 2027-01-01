@@ -1,3 +1,4 @@
+/** Keeps the screen awake while a workout is active when supported. */
 import { useEffect } from 'react';
 
 /**

@@ -1,3 +1,4 @@
+/** Displays workout achievements and personal-best celebrations. */
 import { t } from '../../i18n';
 import type { Badge } from '../../state/badges';
 import styles from './Celebrations.module.css';

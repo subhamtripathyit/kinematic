@@ -1,3 +1,4 @@
+/** Checks lunge counting and left/right side attribution. */
 import { describe, expect, it } from 'vitest';
 import { createAnalyzerFromDefinition } from '../../src/engine/exercises/createAnalyzer';
 import { frontLeg, lunge } from '../../src/engine/exercises/lunge';

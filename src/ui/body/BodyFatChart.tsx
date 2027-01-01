@@ -1,3 +1,4 @@
+/** Plots saved body-fat visual ranges and measured percentages. */
 import { t } from '../../i18n';
 import type { BodyFatEntry } from '../../state/body';
 import { bodyFatRange } from '../../state/bodyFat';

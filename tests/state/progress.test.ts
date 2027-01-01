@@ -1,3 +1,4 @@
+/** Checks streaks, activity, and progress calculations. */
 import { describe, expect, it } from 'vitest';
 import { currentStreak, dayKey, heatmap, longestStreak, workoutsThisWeek } from '../../src/state/progress';
 import { computeBadges, newlyEarned } from '../../src/state/badges';

@@ -1,3 +1,4 @@
+/** Resolves the current login and shows the app or sign-in screen. */
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Session, SupabaseClient, User } from '@supabase/supabase-js';
 import { supabase } from './supabase';

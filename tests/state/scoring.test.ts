@@ -1,3 +1,4 @@
+/** Checks workout summary and form-score calculations. */
 import { beforeEach, describe, expect, it } from 'vitest';
 import { scoreRep } from '../../src/engine/exercises/createAnalyzer';
 import { formScore, totalStats } from '../../src/state/session';

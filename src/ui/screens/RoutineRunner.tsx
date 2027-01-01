@@ -1,3 +1,4 @@
+/** Coordinates exercises, rest, and progress throughout a routine. */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n';
 import { exerciseKind, getExercise } from '../../engine/exercises';

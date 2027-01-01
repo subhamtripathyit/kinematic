@@ -1,3 +1,4 @@
+/** Checks the exercise registry and analyzer creation. */
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, EXERCISES, exercisesByCategory, isHold } from '../../src/engine/exercises';
 

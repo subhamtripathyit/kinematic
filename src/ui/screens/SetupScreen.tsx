@@ -1,3 +1,4 @@
+/** Lets users configure exercise targets, camera, start mode, and recording. */
 import { useState } from 'react';
 import { t } from '../../i18n';
 import { CATEGORIES, getExercise, isHold } from '../../engine/exercises';

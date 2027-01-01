@@ -1,3 +1,4 @@
+/** Configures Vite and the React plugin for Kinematic. */
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 

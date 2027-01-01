@@ -1,3 +1,4 @@
+/** Renders the invite-only sign-in form and handles authentication errors. */
 import { useState, type FormEvent } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { LANGS, getLang, setLang, t, type Lang } from '../i18n';

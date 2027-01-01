@@ -1,3 +1,4 @@
+/** Checks weight-goal and body-data calculations and storage. */
 import { describe, expect, it } from 'vitest';
 import {
   addEntry,

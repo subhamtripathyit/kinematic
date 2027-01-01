@@ -1,3 +1,4 @@
+/** Displays saved workouts, trends, exports, and body-fat progress. */
 import { useMemo, useRef, useState } from 'react';
 import { t } from '../../i18n';
 import { clearHistory, exportBackup, exportCsv, importBackup, loadHistory, personalBests } from '../../state/history';

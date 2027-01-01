@@ -1,3 +1,4 @@
+/** Plots weight entries and goal progress over time. */
 import { parseDay, toDisplay, trendSeries, type WeightEntry, type WeightUnit } from '../../state/body';
 import { t } from '../../i18n';
 import { useWidth } from '../components/useWidth';

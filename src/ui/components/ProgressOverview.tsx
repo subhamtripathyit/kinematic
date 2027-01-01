@@ -1,3 +1,4 @@
+/** Shows streaks, weekly goals, calendar activity, and earned badges. */
 import { computeBadges } from '../../state/badges';
 import { t } from '../../i18n';
 import { currentStreak, heatmap, longestStreak, workoutsThisWeek } from '../../state/progress';

@@ -1,3 +1,4 @@
+/** Routes between exercise, routine, body, and history screens and coordinates app settings. */
 import { useEffect, useState } from 'react';
 import { LANGS, setLang, t } from './i18n';
 import { exerciseKind, getExercise } from './engine/exercises';

@@ -1,3 +1,4 @@
+/* Styles the rep counter interface and responsive layout. */
 .box {
   display: flex;
   flex-direction: column;

@@ -1,3 +1,4 @@
+/** Provides the spoken-coaching on/off control. */
 import { t } from '../../i18n';
 import styles from '../screens/SetupScreen.module.css';
 

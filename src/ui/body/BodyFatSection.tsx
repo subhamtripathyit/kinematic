@@ -1,3 +1,4 @@
+/** Lets users log dated visual body-fat ranges or entered measurements. */
 import { useState } from 'react';
 import { t } from '../../i18n';
 import { addBodyFatEntry, removeBodyFatEntry, todayKey, type BodyData, type BodyFatReference } from '../../state/body';

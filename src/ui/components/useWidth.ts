@@ -1,3 +1,4 @@
+/** Tracks viewport width for responsive component behavior. */
 import { useEffect, useRef, useState } from 'react';
 
 /**

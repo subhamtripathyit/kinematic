@@ -1,3 +1,4 @@
+/** Checks missing landmarks and body framing guidance. */
 import { describe, expect, it } from 'vitest';
 import { facingCameraFeedback, outOfFrameFeedback } from '../../src/engine/frameCheck';
 

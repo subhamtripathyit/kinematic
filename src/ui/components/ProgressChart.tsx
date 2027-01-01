@@ -1,3 +1,4 @@
+/** Plots workout progress metrics across saved sessions. */
 import { useWidth } from './useWidth';
 import { t } from '../../i18n';
 import styles from './ProgressChart.module.css';

@@ -1,3 +1,4 @@
+/** Animates correct exercise form and common mistakes for instruction. */
 import { useEffect, useMemo, useState } from 'react';
 import { t } from '../../i18n';
 import { getExercise } from '../../engine/exercises';

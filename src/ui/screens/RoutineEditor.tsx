@@ -1,3 +1,4 @@
+/** Creates and edits custom routine steps and rest settings. */
 import { useState } from 'react';
 import { t } from '../../i18n';
 import { exerciseKind, exercisesByCategory, getExercise } from '../../engine/exercises';

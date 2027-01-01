@@ -1,3 +1,4 @@
+/** Creates the optional Supabase client when public connection settings exist. */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 /**

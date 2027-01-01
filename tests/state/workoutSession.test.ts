@@ -1,3 +1,4 @@
+/** Checks set completion, targets, rest periods, and early finish. */
 import { describe, expect, it } from 'vitest';
 import { WorkoutSession } from '../../src/state/workoutSession';
 import { totalStats } from '../../src/state/session';

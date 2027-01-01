@@ -1,3 +1,4 @@
+/** Provides controls to shorten, extend, or skip a rest period. */
 import { t } from '../../i18n';
 import styles from './RestAdjust.module.css';
 

@@ -1,3 +1,4 @@
+/** Checks movement phases and full or partial rep events. */
 import { describe, expect, it } from 'vitest';
 import { RepCounter, type RepCounterConfig } from '../../src/engine/repCounter';
 

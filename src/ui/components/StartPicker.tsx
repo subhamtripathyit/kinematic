@@ -1,3 +1,4 @@
+/** Selects countdown or position-based workout start behavior. */
 import { COUNTDOWN_OPTIONS, type StartMode } from '../../state/settings';
 import { t } from '../../i18n';
 import styles from './CameraPicker.module.css';

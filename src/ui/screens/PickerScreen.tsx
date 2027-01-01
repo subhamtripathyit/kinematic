@@ -1,3 +1,4 @@
+/** Groups exercises for selection and highlights current training progress. */
 import { useState } from 'react';
 import { t } from '../../i18n';
 import { exercisesByCategory, type Category, type ExerciseDefinition } from '../../engine/exercises';

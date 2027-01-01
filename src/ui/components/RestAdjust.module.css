@@ -1,3 +1,4 @@
+/* Styles the rest adjust interface and responsive layout. */
 .row {
   display: flex;
   gap: 10px;

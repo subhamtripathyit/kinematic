@@ -1,3 +1,4 @@
+/** Selects a training level and explains its effect on routines. */
 import { useState } from 'react';
 import { t } from '../../i18n';
 import { LEVELS, levelInfo, type Level } from '../../engine/exercises/levels';

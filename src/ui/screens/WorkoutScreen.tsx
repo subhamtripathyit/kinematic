@@ -1,3 +1,4 @@
+/** Runs the camera workout, live coaching, set controls, and optional recording. */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n';
 import type { CameraFacing } from '../../engine/camera';

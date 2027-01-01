@@ -1,3 +1,4 @@
+/* Styles the body-fat history chart. */
 .wrap { padding: var(--gap); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .wrap svg { display: block; width: 100%; height: auto; }
 .grid { stroke: var(--border); stroke-width: 1; }

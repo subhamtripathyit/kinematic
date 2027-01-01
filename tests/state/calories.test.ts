@@ -1,3 +1,4 @@
+/** Checks illustrative calorie estimates for workout results. */
 import { describe, expect, it } from 'vitest';
 import { EXERCISES, isHold } from '../../src/engine/exercises';
 import { CALORIES_PER_UNIT, estimateRoutineCalories, estimateSessionCalories } from '../../src/state/calories';

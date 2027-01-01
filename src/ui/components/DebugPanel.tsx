@@ -1,3 +1,4 @@
+/** Shows live pose measurements and analyzer state for tuning. */
 import type { RepCounterConfig } from '../../engine/repCounter';
 import type { AnalyzerDebug } from '../../engine/types';
 import styles from './DebugPanel.module.css';

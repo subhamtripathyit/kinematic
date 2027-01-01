@@ -1,3 +1,4 @@
+/* Styles the progress chart interface and responsive layout. */
 .wrap {
   padding: var(--gap);
   background: var(--surface);

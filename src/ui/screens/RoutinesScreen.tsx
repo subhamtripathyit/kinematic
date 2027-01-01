@@ -1,3 +1,4 @@
+/** Lists built-in and custom routines and offers level and editing actions. */
 import { useState } from 'react';
 import { t } from '../../i18n';
 import { exerciseKind, EXERCISES } from '../../engine/exercises';

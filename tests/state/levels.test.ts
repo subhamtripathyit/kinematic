@@ -1,3 +1,4 @@
+/** Checks how training levels adjust exercise rules. */
 import { describe, expect, it } from 'vitest';
 import { EXERCISES, getExercise, isHold } from '../../src/engine/exercises';
 import { levelCounter } from '../../src/engine/exercises/createAnalyzer';

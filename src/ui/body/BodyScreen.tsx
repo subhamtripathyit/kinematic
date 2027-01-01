@@ -1,3 +1,4 @@
+/** Displays weight goals, weigh-ins, body-fat tracking, and body progress. */
 import { useMemo, useState } from 'react';
 import { t } from '../../i18n';
 import {

@@ -1,3 +1,4 @@
+/** Controls whether to record a workout and include microphone sound. */
 import { t } from '../../i18n';
 import { recordingSupported } from '../../engine/recorder';
 import styles from '../screens/SetupScreen.module.css';

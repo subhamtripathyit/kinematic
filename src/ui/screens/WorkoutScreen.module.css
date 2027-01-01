@@ -1,3 +1,4 @@
+/* Styles the workout screen interface and responsive layout. */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--panel-width);

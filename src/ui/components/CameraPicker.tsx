@@ -1,3 +1,4 @@
+/** Selects the front or back camera for a workout. */
 import type { CameraFacing } from '../../engine/camera';
 import { t } from '../../i18n';
 import styles from './CameraPicker.module.css';

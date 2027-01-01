@@ -1,3 +1,4 @@
+/* Styles the debug panel interface and responsive layout. */
 .panel {
   display: flex;
   flex-direction: column;

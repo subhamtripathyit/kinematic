@@ -1,3 +1,4 @@
+/** Checks when coaching feedback appears and clears. */
 import { describe, expect, it } from 'vitest';
 import { FeedbackGate } from '../../src/engine/feedback';
 

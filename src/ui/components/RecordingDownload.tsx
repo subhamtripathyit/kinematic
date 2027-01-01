@@ -1,3 +1,4 @@
+/** Offers the finished session recording for local download. */
 import { useEffect, useState } from 'react';
 import { t } from '../../i18n';
 import { sessionRecorder, type Recording } from '../../engine/recorder';

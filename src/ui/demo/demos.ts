@@ -1,3 +1,4 @@
+/** Defines the poses and mistakes shown in each exercise demo. */
 import type { Placement, Pose } from './rig';
 
 export interface Demo {

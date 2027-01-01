@@ -1,3 +1,4 @@
+/** Displays live exercise feedback with its severity styling. */
 import { t } from '../../i18n';
 import type { Feedback } from '../../engine/types';
 import styles from './FeedbackText.module.css';

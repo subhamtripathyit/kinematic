@@ -1,3 +1,4 @@
+/* Styles the picker screen interface and responsive layout. */
 .screen {
   display: flex;
   flex-direction: column;
