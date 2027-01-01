@@ -1,3 +1,4 @@
+/** Loads and saves language, camera, voice, level, and workout preferences. */
 import type { CameraFacing } from '../engine/camera';
 import type { Lang } from '../i18n';
 import { isLevel, type Level } from '../engine/exercises/levels';

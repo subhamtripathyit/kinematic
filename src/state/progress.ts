@@ -1,3 +1,4 @@
+/** Calculates training days, streaks, weekly progress, and related history metrics. */
 import type { SessionSummary } from './session';
 
 /** "2026-11-17" in the user's local time zone. */

@@ -1,3 +1,4 @@
+/** Defines visual body-fat reference ranges and resolves saved selections. */
 import type { BodyFatEntry, BodyFatReference } from './body';
 
 /** Broad illustration labels. These are visual references, not measured thresholds. */

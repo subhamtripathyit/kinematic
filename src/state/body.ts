@@ -1,3 +1,4 @@
+/** Manages weight goals, weigh-ins, body-fat entries, and local body data. */
 import { dayKey } from './progress';
 
 /**

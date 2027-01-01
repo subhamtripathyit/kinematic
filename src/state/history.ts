@@ -1,3 +1,4 @@
+/** Stores workout history locally and handles backups, exports, and personal bests. */
 import type { ExerciseKind } from '../engine/types';
 import { formScore, type SessionSummary } from './session';
 import { isValidRoutine, loadCustomRoutines, saveCustomRoutines, type Routine } from './routines';

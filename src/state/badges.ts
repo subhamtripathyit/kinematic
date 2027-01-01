@@ -1,3 +1,4 @@
+/** Defines achievement badges and computes which ones workout history earns. */
 import { EXERCISES } from '../engine/exercises';
 import { formScore, type SessionSummary } from './session';
 import { longestStreak, trainingDays } from './progress';
