@@ -1,0 +1,131 @@
+/* Tailwind 4 theme and design tokens for the redesigned UI. Everything visual is scoped to .kin
+   (no Tailwind preflight), so the older CSS-module screens are left exactly as they were. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/inter/wght-italic.css';
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source '../';
+
+@theme {
+  --color-lime: #c0f95a;
+  --color-coal: #101410;
+
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* type scale from the Figma "Design foundations" board */
+  --text-caption: 13px;
+  --text-button: 15px;
+  --text-heading: 24px;
+  --text-title: 40px;
+
+  --radius-control: 12px;
+  --radius-card: 18px;
+
+  --animate-rise: rise 0.2s ease-out both;
+  --animate-fade: fade 0.2s ease-out both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Colours that change with the theme. */
+@theme inline {
+  --color-canvas: var(--k-bg);
+  --color-panel: var(--k-panel);
+  --color-ink: var(--k-ink);
+  --color-dim: var(--k-dim);
+  --color-rule: var(--k-rule);
+  --color-accent: var(--k-accent);
+  --color-warn: var(--k-warn);
+  --color-danger: var(--k-danger);
+}
+
+@layer base {
+  .kin {
+    --k-bg: #0d0f10;
+    --k-panel: #191d1f;
+    --k-ink: #f6f8f6;
+    --k-dim: #b0b8bb;
+    --k-rule: #303537;
+    --k-accent: #c0f95a;
+    /* warn and danger are not on the Figma board: chosen for contrast */
+    --k-warn: #fbbf24;
+    --k-danger: #ff8a80;
+    color-scheme: dark;
+    background: var(--k-bg);
+    color: var(--k-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .kin[data-theme='light'] {
+    --k-bg: #f6f7f3;
+    --k-panel: #ffffff;
+    --k-ink: #121616;
+    --k-dim: #53605e;
+    --k-rule: #dde2dd;
+    --k-accent: #3e6811;
+    --k-warn: #8a5a00;
+    --k-danger: #b3261e;
+    color-scheme: light;
+  }
+
+  /* A small reset, only inside the new UI. Old screens shown inside it (.legacy) are left alone. */
+  .kin :where(:not(.legacy, .legacy *)) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--k-rule);
+  }
+  .kin :where(h1, h2, h3, h4):not(:where(.legacy *)) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .kin :where(ul, ol):not(:where(.legacy *)) {
+    list-style: none;
+  }
+  .kin :where(a, button, input, select, textarea):not(:where(.legacy *)) {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    text-decoration: none;
+  }
+  .kin :where(a, button, summary, select):not(:where(.legacy *)) {
+    cursor: pointer;
+  }
+  .kin :where(button:disabled):not(:where(.legacy *)) {
+    cursor: not-allowed;
+  }
+  .kin :where(img):not(:where(.legacy *)) {
+    display: block;
+    max-width: 100%;
+  }
+  .kin :focus-visible {
+    outline: 3px solid var(--k-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kin,
+    .kin *,
+    .kin *::before,
+    .kin *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

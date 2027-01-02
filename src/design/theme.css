@@ -1,0 +1,61 @@
+/* Tailwind theme and scoped reset for the redesign. Keep the old camera controls isolated. */
+@import "@fontsource-variable/inter";
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+@theme {
+  --color-lime: #c0f95a;
+  --color-coal: #101410;
+  --font-sans: "Inter Variable", sans-serif;
+}
+@theme inline {
+  --color-canvas: var(--k-bg);
+  --color-panel: var(--k-panel);
+  --color-ink: var(--k-ink);
+  --color-dim: var(--k-dim);
+  --color-rule: var(--k-rule);
+  --color-accent: var(--k-accent);
+}
+@layer base {
+  body {
+    margin: 0;
+  }
+  .kin {
+    --k-bg: #0d0f10;
+    --k-panel: #191d1f;
+    --k-ink: #f6f8f6;
+    --k-dim: #b0b8bb;
+    --k-rule: #303537;
+    --k-accent: #c0f95a;
+    color-scheme: dark;
+  }
+  .kin[data-theme="light"] {
+    --k-bg: #f6f7f3;
+    --k-panel: #fff;
+    --k-ink: #121616;
+    --k-dim: #53605e;
+    --k-rule: #dde2dd;
+    --k-accent: #3e6811;
+    color-scheme: light;
+  }
+  .kin * {
+    box-sizing: border-box;
+    margin: 0;
+    border: 0 solid var(--k-rule);
+    padding: 0;
+  }
+  .kin :where(a, button, input, select) {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    text-decoration: none;
+  }
+  .kin :where(a, button, summary, select) {
+    cursor: pointer;
+  }
+  .kin :focus-visible {
+    outline: 3px solid var(--k-accent);
+    outline-offset: 3px;
+  }
+}

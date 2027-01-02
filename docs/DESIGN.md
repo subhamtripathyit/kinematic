@@ -1,6 +1,8 @@
 # Kinematic design system
 
-This document describes the styling of the app as it is today. It is the reference for changing the look: edit the tokens first, then the shared rules, then individual screens.
+This document describes the styling of the screens the app shows today. It is the reference for changing their look: edit the tokens first, then the shared rules, then individual screens.
+
+A redesign built with Tailwind is in progress alongside it, with its own tokens and components. See [REDESIGN.md](REDESIGN.md). Write new screens there; this document goes away once every screen has moved.
 
 ## 1. Where styles live
 
@@ -9,7 +11,8 @@ This document describes the styling of the app as it is today. It is the referen
 | `src/styles/variables.css` | Design tokens: colours, spacing, radius, widths, font. The only place raw values for these should be defined. |
 | `src/styles/global.css` | Global resets, shared buttons (`.btn-primary`, `.btn-secondary`), print styles, safe-area padding. |
 | `src/**/*.module.css` | Per-component / per-screen styles. Each component imports its own module, so class names never clash. |
-| `src/App.module.css` | App shell: top bar, navigation, language switch. |
+| `src/styles/global.css` (`.legacy`) | The box that holds these screens inside the redesigned navigation shell. |
+| `src/styles/tailwind.css` | Tailwind theme and tokens for the redesigned UI only (inside `.kin`). |
 
 Rule of thumb: if a value is used on more than one screen, it belongs in `variables.css` or `global.css`, not copied into a module file.
 
@@ -48,10 +51,11 @@ Feedback colours map to the `FeedbackLevel` type: `good`, `warn`, `info`.
 
 ### Typography
 
-- Font: `--font` (system UI stack: system-ui, Segoe UI, Roboto, sans-serif). No web fonts are loaded.
+- Font: `--font` (system UI stack: system-ui, Segoe UI, Roboto, sans-serif). These screens use no web font; Inter is bundled for the redesigned UI only.
 - Base line height: `1.5`, set in `global.css`.
 - Buttons and inputs inherit the font (`font: inherit`).
 - Headings `h1`, `h2`, `h3` and paragraphs have zero margin by default; add spacing with `gap` on the parent.
+- The heading, paragraph and form-control rules in `global.css` do not apply inside `.kin` (the redesigned UI).
 - Inputs on the login screen use `16px` so iPhones do not zoom on focus.
 
 ## 3. Breakpoints
@@ -63,12 +67,12 @@ The app is mobile-first in spirit but uses `max-width` queries in practice:
 | `600px` | `variables.css` and most screen modules (Picker, History, Summary, Routines, Routine runner, Workout, Body) | Tighter spacing tokens and single-column layouts |
 | `560px` | Form demo | Stacked demo layout |
 | `520px` | Setup screen, Body screen | Compact form layout |
-| `480px` | App shell (header, language switch), Login screen | Compact header and login layout |
+| `480px` | Login screen | Compact login layout |
 | `640px` | Routine editor | Stacked editor fields |
 | `900px` | Workout screen | Camera and tips stack above the controls |
 
 Other rules:
-- `@media (pointer: coarse)`: touch-screen sizing in several modules (App shell, Body, camera picker, progress overview). The shared button minimum height of `44px` is in `global.css`.
+- `@media (pointer: coarse)`: touch-screen sizing in several modules (Body, camera picker, progress overview). The shared button minimum height of `44px` is in `global.css`.
 - `@media (prefers-reduced-motion: reduce)`: animations are turned off (Workout screen).
 - `@media print`: only the `.print-area` is printed (Download PDF).
 
@@ -80,7 +84,7 @@ Other rules:
 - Both: `12px 16px` padding, `--radius`, weight 600, pointer cursor. Disabled buttons use `opacity: 0.5`.
 
 ### Toggles (segmented controls)
-A row of options where one is active. Used for camera choice, start mode, countdown length, language and units.
+A row of options where one is active. Used for camera choice, start mode, countdown length, the sign-in language switch and units.
 - Container: `.toggle` in `CameraPicker.module.css` (pill shape, `--surface-2` background, `--border` outline). Other toggles (the checkbox rows in `SetupScreen.module.css`) use a separate row layout.
 - Option: transparent, `--text-muted`, rounded pill.
 - Active option: `--surface-2` (language) or `--primary` (units). These use `!important` to beat the base button style; keep this exception if you change them.
