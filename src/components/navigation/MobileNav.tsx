@@ -6,7 +6,7 @@ import { TAB_LINKS } from './items';
 
 export function MobileNav() {
   return (
-    <nav aria-label="App" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 bg-panel pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <nav aria-label="App" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 bg-panel pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden">
       {TAB_LINKS.map((item) => (
         <NavLink
           key={item.to}

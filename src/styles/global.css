@@ -16,18 +16,33 @@ body {
   line-height: 1.5;
 }
 
-/* Not applied inside the redesigned UI (.kin): unlayered rules would beat its Tailwind classes. */
-h1:where(:not(.kin *)),
-h2:where(:not(.kin *)),
-h3:where(:not(.kin *)),
-p:where(:not(.kin *)) {
+/* Not applied inside the redesigned UI (.kin): unlayered rules would beat its Tailwind classes.
+   Old screens shown inside it (.legacy) still get them. */
+h1:where(:not(.kin *), .legacy *),
+h2:where(:not(.kin *), .legacy *),
+h3:where(:not(.kin *), .legacy *),
+p:where(:not(.kin *), .legacy *) {
   margin: 0;
 }
 
-button:where(:not(.kin *)),
-input:where(:not(.kin *)),
-select:where(:not(.kin *)) {
+button:where(:not(.kin *), .legacy *),
+input:where(:not(.kin *), .legacy *),
+select:where(:not(.kin *), .legacy *) {
   font: inherit;
+}
+
+/* A not-yet-redesigned screen inside the new shell: old colours, font and page width in both themes. */
+.legacy {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--page-pad);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  color-scheme: dark;
 }
 
 /* Shared buttons used across screens */
@@ -96,6 +111,11 @@ svg {
   }
   body * {
     visibility: hidden;
+  }
+  .kin,
+  .legacy {
+    background: #fff !important;
+    min-height: 0 !important;
   }
   .print-area,
   .print-area * {

@@ -86,6 +86,9 @@ src/
     exercises/         one file per exercise: main angle, thresholds, position check, form rules
       levels.ts          the 6 training levels used by routines
   i18n/              translations (Hindi); English text is the key
+  routes/            addresses, sign-in guards and the state shared between screens
+  layouts/, pages/   navigation shell and one page per address
+  components/        shared pieces of the redesign (see docs/REDESIGN.md)
   ui/
     screens/           Picker, Setup, Workout, Summary, Routines, History
     body/              weight tracking, body-fat illustrations, and charts

@@ -83,33 +83,33 @@
     color-scheme: light;
   }
 
-  /* A small reset, only inside the new UI. */
-  .kin :where(*, *::before, *::after) {
+  /* A small reset, only inside the new UI. Old screens shown inside it (.legacy) are left alone. */
+  .kin :where(:not(.legacy, .legacy *)) {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     border: 0 solid var(--k-rule);
   }
-  .kin :where(h1, h2, h3, h4) {
+  .kin :where(h1, h2, h3, h4):not(:where(.legacy *)) {
     font-size: inherit;
     font-weight: inherit;
   }
-  .kin :where(ul, ol) {
+  .kin :where(ul, ol):not(:where(.legacy *)) {
     list-style: none;
   }
-  .kin :where(a, button, input, select, textarea) {
+  .kin :where(a, button, input, select, textarea):not(:where(.legacy *)) {
     font: inherit;
     color: inherit;
     background: transparent;
     text-decoration: none;
   }
-  .kin :where(a, button, summary, select) {
+  .kin :where(a, button, summary, select):not(:where(.legacy *)) {
     cursor: pointer;
   }
-  .kin :where(button:disabled) {
+  .kin :where(button:disabled):not(:where(.legacy *)) {
     cursor: not-allowed;
   }
-  .kin :where(img) {
+  .kin :where(img):not(:where(.legacy *)) {
     display: block;
     max-width: 100%;
   }

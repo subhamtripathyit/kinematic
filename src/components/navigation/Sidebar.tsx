@@ -7,7 +7,7 @@ import { APP_LINKS } from './items';
 
 export function Sidebar({ onSignOut }: { onSignOut?: () => void }) {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-54 shrink-0 flex-col overflow-y-auto bg-panel px-3.5 py-7 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-54 shrink-0 flex-col overflow-y-auto bg-panel px-3.5 py-7 lg:flex print:hidden">
       <div className="px-2.5">
         <Brand to="/app" />
       </div>

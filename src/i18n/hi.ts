@@ -719,4 +719,8 @@ export const HI: Record<string, string> = {
   "Try again": "दोबारा कोशिश करें",
   "Something went wrong": "कुछ गड़बड़ हो गई",
   "Body tracking": "बॉडी ट्रैकिंग",
+  "Appearance": "रूप-रंग",
+  "Account": "खाता",
+  "Page not found": "पेज नहीं मिला",
+  "Go to the app": "ऐप पर जाएँ",
 };
