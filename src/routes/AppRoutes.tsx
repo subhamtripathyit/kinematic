@@ -1,16 +1,40 @@
-/** The route table. Public pages arrive in Phase 3; until then "/" leads into the app. */
-import { useEffect } from 'react';
+/** The route table. Each page is loaded on demand, so public pages never pull in the pose model code. */
+import { lazy, useEffect, type ComponentType } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import { PublicSite } from '../layouts/PublicSite';
 import { FocusLayout, ShellLayout } from '../layouts/ShellLayout';
-import { PickerPage, SetupPage } from '../pages/app/ExercisePages';
-import { BodyPage, HistoryPage } from '../pages/app/ProgressPages';
-import { EditRoutinePage, NewRoutinePage, RoutinesPage } from '../pages/app/RoutinePages';
-import { SettingsPage } from '../pages/app/SettingsPage';
-import { LivePage, SummaryPage } from '../pages/app/WorkoutPages';
 import { NotFound, PublicNotFound } from '../pages/NotFoundPage';
 import { AppStateProvider } from './AppState';
 import { LoginRoute, RequireAuth } from './guards';
 import { LIVE_PATH } from './leaving';
+
+/** lazy() for a module that exports its pages by name. */
+const page = <K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) =>
+  lazy(() => load().then((module) => ({ default: module[name] })));
+
+const LandingPage = lazy(() => import('../pages/public/LandingPage'));
+const ExercisesPage = lazy(() => import('../pages/public/ExercisesPage'));
+const ExerciseDetailPage = lazy(() => import('../pages/public/ExerciseDetailPage'));
+const WorkoutsPage = lazy(() => import('../pages/public/WorkoutsPage'));
+const WorkoutDetailPage = lazy(() => import('../pages/public/WorkoutDetailPage'));
+const HowItWorksPage = lazy(() => import('../pages/public/HowItWorksPage'));
+const HelpPage = lazy(() => import('../pages/public/HelpPage'));
+const PrivacyPage = lazy(() => import('../pages/public/PrivacyPage'));
+
+const exercisePages = () => import('../pages/app/ExercisePages');
+const progressPages = () => import('../pages/app/ProgressPages');
+const routinePages = () => import('../pages/app/RoutinePages');
+const workoutPages = () => import('../pages/app/WorkoutPages');
+const PickerPage = page(exercisePages, 'PickerPage');
+const SetupPage = page(exercisePages, 'SetupPage');
+const HistoryPage = page(progressPages, 'HistoryPage');
+const BodyPage = page(progressPages, 'BodyPage');
+const RoutinesPage = page(routinePages, 'RoutinesPage');
+const NewRoutinePage = page(routinePages, 'NewRoutinePage');
+const EditRoutinePage = page(routinePages, 'EditRoutinePage');
+const LivePage = page(workoutPages, 'LivePage');
+const SummaryPage = page(workoutPages, 'SummaryPage');
+const SettingsPage = page(() => import('../pages/app/SettingsPage'), 'SettingsPage');
 
 /** New screens start at the top; Back and Forward keep the browser's own position. */
 function ScrollToTop() {
@@ -27,7 +51,16 @@ export function AppRoutes() {
     <>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<Navigate to="/app" replace />} />
+        <Route element={<PublicSite />}>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/exercises" element={<ExercisesPage />} />
+          <Route path="/exercises/:exerciseId" element={<ExerciseDetailPage />} />
+          <Route path="/workouts" element={<WorkoutsPage />} />
+          <Route path="/workouts/:workoutId" element={<WorkoutDetailPage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/help" element={<HelpPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+        </Route>
         <Route path="/login" element={<LoginRoute />} />
 
         <Route

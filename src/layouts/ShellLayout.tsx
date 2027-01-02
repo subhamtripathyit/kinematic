@@ -1,10 +1,11 @@
 /** Layout routes of the signed-in app: the navigation shell, and a bare one for the live workout. */
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../cloud/AuthGate';
 import { AppShell } from '../components/layout/AppShell';
 import { ThemeRoot } from '../components/layout/ThemeRoot';
 import { Brand } from '../components/navigation/Brand';
 import { LanguageSwitch } from '../components/navigation/LanguageSwitch';
+import { LazyBoundary } from '../components/ui/LazyBoundary';
 import { t } from '../i18n';
 import { useAppState } from '../routes/AppState';
 
@@ -17,6 +18,12 @@ function useLanguageSwitch() {
 export function ShellLayout({ title, legacy = false }: { title?: string; legacy?: boolean }) {
   const { user, signOut } = useAuth();
   const languageSwitch = useLanguageSwitch();
+  const { pathname } = useLocation();
+  const screen = (
+    <LazyBoundary resetKey={pathname}>
+      <Outlet />
+    </LazyBoundary>
+  );
   return (
     <ThemeRoot>
       <AppShell
@@ -26,13 +33,7 @@ export function ShellLayout({ title, legacy = false }: { title?: string; legacy?
         actions={languageSwitch}
         onSignOut={user ? signOut : undefined}
       >
-        {legacy ? (
-          <div className="legacy">
-            <Outlet />
-          </div>
-        ) : (
-          <Outlet />
-        )}
+        {legacy ? <div className="legacy">{screen}</div> : screen}
       </AppShell>
     </ThemeRoot>
   );
@@ -51,7 +52,9 @@ export function FocusLayout() {
           {languageSwitch}
         </header>
         <main className="legacy">
-          <Outlet />
+          <LazyBoundary>
+            <Outlet />
+          </LazyBoundary>
         </main>
       </div>
     </ThemeRoot>
