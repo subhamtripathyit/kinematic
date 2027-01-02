@@ -1,10 +1,10 @@
 /** Routes for the routine list and the routine builder (new, copy and edit). */
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { t } from '../../i18n';
 import { useAppState } from '../../routes/AppState';
 import { BUILT_IN_ROUTINES, newRoutineId, type Routine } from '../../state/routines';
 import { RoutineEditor } from '../../ui/screens/RoutineEditor';
 import { RoutinesScreen } from '../../ui/screens/RoutinesScreen';
+import { routineDraft } from './routineDraft';
 
 const EMPTY_ROUTINE: Routine = { id: '', name: '', steps: [], restBetweenSec: 90 };
 
@@ -12,15 +12,7 @@ export function RoutinesPage() {
   const app = useAppState();
   const navigate = useNavigate();
 
-  const copy = (routine: Routine) => {
-    const draft: Routine = {
-      ...routine,
-      id: '',
-      builtIn: undefined,
-      name: `${t(routine.name)} ${routine.builtIn ? t('(my version)') : t('(copy)')}`.slice(0, 40),
-    };
-    navigate('/app/routines/create', { state: { draft } });
-  };
+  const copy = (routine: Routine) => navigate('/app/routines/create', { state: { draft: routineDraft(routine) } });
 
   return (
     <RoutinesScreen

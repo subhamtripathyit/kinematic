@@ -2,7 +2,7 @@
   "name": "Kinematic: AI personal trainer",
   "short_name": "Kinematic",
   "description": "Counts your reps and checks your form in real time with your phone camera.",
-  "start_url": "/",
+  "start_url": "/app",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f1115",

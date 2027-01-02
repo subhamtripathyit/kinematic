@@ -129,3 +129,9 @@
     }
   }
 }
+
+/* Devanagari needs room: tight Latin headline spacing makes its marks collide and words run together. */
+html:lang(hi) .kin :is(h1, h2):not(.legacy *) {
+  letter-spacing: normal;
+  line-height: 1.3;
+}
