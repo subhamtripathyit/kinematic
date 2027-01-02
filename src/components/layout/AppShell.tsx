@@ -26,12 +26,13 @@ export function AppShell({ children, title, flush = false, initials, actions, on
     <div className="lg:flex">
       <Sidebar onSignOut={onSignOut} />
       <div className="flex min-h-dvh min-w-0 flex-1 flex-col pb-24 lg:pb-0">
-        <header className={cn('flex flex-wrap items-center justify-between gap-3 border-b border-rule px-5 py-4 lg:px-13 print:hidden', title && 'lg:min-h-31')}>
+        <header className={cn('flex flex-wrap items-center justify-between gap-3 border-rule px-5 pt-4 lg:border-b lg:px-13 lg:py-4 print:hidden', title ? 'lg:min-h-31' : 'border-b pb-4')}>
           <div className="lg:hidden">
             <Brand to="/app" />
           </div>
+          {/* on phones the line sits between the top bar and the title; on desktop it is under the title */}
           {title && (
-            <h1 className="order-last w-full text-[32px] font-extrabold leading-[1.1] tracking-[-.045em] lg:order-first lg:w-auto lg:text-title">
+            <h1 className="order-last -mx-5 mt-1 w-[calc(100%+2.5rem)] border-t px-5 pt-6 text-[32px] font-extrabold leading-[1.1] tracking-[-.045em] lg:order-first lg:m-0 lg:w-auto lg:border-0 lg:p-0 lg:text-title">
               {title}
             </h1>
           )}
@@ -46,7 +47,7 @@ export function AppShell({ children, title, flush = false, initials, actions, on
             </Link>
           </div>
         </header>
-        <main className={cn('flex animate-fade flex-col', flush ? 'flex-1' : 'gap-8 p-5 lg:px-13 lg:py-8')}>{children}</main>
+        <main className={cn('flex animate-fade flex-col', flush ? 'flex-1' : 'w-full gap-8 p-5 lg:max-w-360 lg:px-13 lg:py-8')}>{children}</main>
       </div>
       <MobileNav />
     </div>

@@ -3,9 +3,17 @@ import { ChevronDown } from 'lucide-react';
 import { useId, type ComponentProps } from 'react';
 import { cn } from './cn';
 
+type Option = { value: string; label: string };
+const option = (o: Option) => (
+  <option key={o.value} value={o.value} className="bg-panel text-ink">
+    {o.label}
+  </option>
+);
+
 interface Props extends ComponentProps<'select'> {
   label: string;
-  options: { value: string; label: string }[];
+  /** a group has its own options, shown under its heading */
+  options: (Option | { label: string; options: Option[] })[];
   onCard?: boolean;
 }
 
@@ -22,11 +30,15 @@ export function SelectField({ label, options, onCard = false, id, className, ...
         )}
         {...props}
       >
-        {options.map((o) => (
-          <option key={o.value} value={o.value} className="bg-panel text-ink">
-            {o.label}
-          </option>
-        ))}
+        {options.map((o) =>
+          'options' in o ? (
+            <optgroup key={o.label} label={o.label} className="bg-panel text-ink">
+              {o.options.map(option)}
+            </optgroup>
+          ) : (
+            option(o)
+          ),
+        )}
       </select>
       <label htmlFor={selectId} className="pointer-events-none absolute left-4 top-2 text-caption font-medium text-dim">
         {label}

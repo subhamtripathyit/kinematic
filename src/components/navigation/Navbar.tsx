@@ -2,6 +2,7 @@
 import { ChevronLeft, ChevronRight, Menu } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useStartPath } from '../../hooks/useStartPath';
 import { useTheme } from '../../hooks/useTheme';
 import { t } from '../../i18n';
 import { ButtonLink } from '../ui/Button';
@@ -24,6 +25,7 @@ const wordmark = (
 /** `extra` holds controls such as the language switch. `back` swaps the phone header for a back link. */
 export function Navbar({ extra, back }: { extra?: ReactNode; back?: string }) {
   const menu = useRef<HTMLDialogElement>(null);
+  const startPath = useStartPath();
   const close = () => menu.current?.close();
   const { pathname } = useLocation();
   const { theme, toggleTheme } = useTheme();
@@ -54,7 +56,7 @@ export function Navbar({ extra, back }: { extra?: ReactNode; back?: string }) {
           <Link to="/login" className="hidden whitespace-nowrap text-button font-semibold hover:text-accent lg:block">
             {t('Log in')}
           </Link>
-          <ButtonLink to="/app" size="sm" className="whitespace-nowrap lg:px-7">
+          <ButtonLink to={startPath} size="sm" className="whitespace-nowrap lg:px-7">
             {t('Get started')}
           </ButtonLink>
           <button type="button" className="grid h-11 w-10 place-items-center lg:hidden" aria-haspopup="dialog" aria-label={t('Menu')} onClick={() => menu.current?.showModal()}>
@@ -87,7 +89,7 @@ export function Navbar({ extra, back }: { extra?: ReactNode; back?: string }) {
             </button>
           </nav>
           <div className="sm:hidden">{extra}</div>
-          <ButtonLink to="/app" block size="lg" className="mt-auto">
+          <ButtonLink to={startPath} block size="lg" className="mt-auto">
             {t('Get started')}
           </ButtonLink>
         </div>

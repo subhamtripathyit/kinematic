@@ -10,6 +10,7 @@ import { Eyebrow } from '../../components/ui/Eyebrow';
 import { ThemeSwitch } from '../../components/ui/ThemeSwitch';
 import { getExercise } from '../../engine/exercises';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import { useStartPath } from '../../hooks/useStartPath';
 import { t } from '../../i18n';
 import { BUILT_IN_ROUTINES } from '../../state/routines';
 import { routineEquipment, routinePhoto } from './catalog';
@@ -49,6 +50,7 @@ function Questions() {
 
 export default function LandingPage() {
   const { status } = useAuth();
+  const startPath = useStartPath();
   usePageMeta(t('Live form coaching with your camera'), t('Count reps, check your form and hear coaching cues as you move. All you need is your camera.'));
 
   return (
@@ -126,7 +128,7 @@ export default function LandingPage() {
       <div className={WRAP}>
         <section className="rounded-card bg-lime p-5 text-coal md:flex md:items-center md:justify-between md:gap-6 md:px-10 md:py-11">
           <h2 className="text-[32px] font-black leading-tight tracking-[-.045em] md:text-[46px]">{t('Ready to move?')}</h2>
-          <Link to="/app" className="mt-5 inline-flex min-h-13 items-center justify-center rounded-control bg-coal px-12 text-button font-bold text-white! transition hover:brightness-150 md:mt-0">
+          <Link to={startPath} className="mt-5 inline-flex min-h-13 items-center justify-center rounded-control bg-coal px-12 text-button font-bold text-white! transition hover:brightness-150 md:mt-0">
             {t('Get started')}
           </Link>
         </section>

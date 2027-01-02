@@ -1,11 +1,13 @@
 /** The route table. Each page is loaded on demand, so public pages never pull in the pose model code. */
 import { lazy, useEffect, type ComponentType } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import { AccountSite } from '../layouts/AccountSite';
+import { OnboardingLayout } from '../layouts/OnboardingLayout';
 import { PublicSite } from '../layouts/PublicSite';
 import { FocusLayout, ShellLayout } from '../layouts/ShellLayout';
 import { NotFound, PublicNotFound } from '../pages/NotFoundPage';
 import { AppStateProvider } from './AppState';
-import { LoginRoute, RequireAuth } from './guards';
+import { GuestsOnly, LoginRoute, RequireAuth } from './guards';
 import { LIVE_PATH } from './leaving';
 
 /** lazy() for a module that exports its pages by name. */
@@ -21,17 +23,25 @@ const HowItWorksPage = lazy(() => import('../pages/public/HowItWorksPage'));
 const HelpPage = lazy(() => import('../pages/public/HelpPage'));
 const PrivacyPage = lazy(() => import('../pages/public/PrivacyPage'));
 
-const exercisePages = () => import('../pages/app/ExercisePages');
+const SignupPage = lazy(() => import('../pages/account/SignupPage'));
+const ProfilePage = lazy(() => import('../pages/account/ProfilePage'));
+const ExperiencePage = lazy(() => import('../pages/account/ExperiencePage'));
+const CompletePage = lazy(() => import('../pages/account/CompletePage'));
+
 const progressPages = () => import('../pages/app/ProgressPages');
-const routinePages = () => import('../pages/app/RoutinePages');
+const builderPage = () => import('../pages/app/BuilderPage');
 const workoutPages = () => import('../pages/app/WorkoutPages');
-const PickerPage = page(exercisePages, 'PickerPage');
-const SetupPage = page(exercisePages, 'SetupPage');
+const DashboardPage = page(() => import('../pages/app/DashboardPage'), 'DashboardPage');
+const LibraryPage = page(() => import('../pages/app/LibraryPage'), 'LibraryPage');
+const MuscleMapPage = page(() => import('../pages/app/MuscleMapPage'), 'MuscleMapPage');
+const AppExercisePage = page(() => import('../pages/app/ExerciseDetailPage'), 'ExerciseDetailPage');
+const SetupPage = page(() => import('../pages/app/SetupPage'), 'SetupPage');
 const HistoryPage = page(progressPages, 'HistoryPage');
 const BodyPage = page(progressPages, 'BodyPage');
-const RoutinesPage = page(routinePages, 'RoutinesPage');
-const NewRoutinePage = page(routinePages, 'NewRoutinePage');
-const EditRoutinePage = page(routinePages, 'EditRoutinePage');
+const RoutinesPage = page(() => import('../pages/app/RoutinesPage'), 'RoutinesPage');
+const RoutinePage = page(() => import('../pages/app/RoutinePage'), 'RoutinePage');
+const NewRoutinePage = page(builderPage, 'NewRoutinePage');
+const EditRoutinePage = page(builderPage, 'EditRoutinePage');
 const LivePage = page(workoutPages, 'LivePage');
 const SummaryPage = page(workoutPages, 'SummaryPage');
 const SettingsPage = page(() => import('../pages/app/SettingsPage'), 'SettingsPage');
@@ -61,7 +71,23 @@ export function AppRoutes() {
           <Route path="/help" element={<HelpPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
         </Route>
-        <Route path="/login" element={<LoginRoute />} />
+        <Route element={<AccountSite />}>
+          <Route path="/login" element={<LoginRoute />} />
+          <Route
+            path="/signup"
+            element={
+              <GuestsOnly>
+                <SignupPage />
+              </GuestsOnly>
+            }
+          />
+          {/* the answers live in this layout, so they last across the three screens and no longer */}
+          <Route element={<OnboardingLayout />}>
+            <Route path="/onboarding" element={<CompletePage />} />
+            <Route path="/onboarding/profile" element={<ProfilePage />} />
+            <Route path="/onboarding/experience" element={<ExperiencePage />} />
+          </Route>
+        </Route>
 
         <Route
           path="/app"
@@ -71,16 +97,26 @@ export function AppRoutes() {
             </RequireAuth>
           }
         >
+          <Route element={<ShellLayout title="Welcome" />}>
+            <Route index element={<DashboardPage />} />
+          </Route>
+          <Route element={<ShellLayout title="Exercises" />}>
+            <Route path="exercises" element={<LibraryPage />} />
+          </Route>
+          <Route element={<ShellLayout title="Routines" />}>
+            <Route path="routines" element={<RoutinesPage />} />
+          </Route>
+          {/* these bring their own heading and Back link */}
+          <Route element={<ShellLayout />}>
+            <Route path="exercises/map" element={<MuscleMapPage />} />
+            <Route path="exercises/:exerciseId" element={<AppExercisePage />} />
+            <Route path="routines/create" element={<NewRoutinePage />} />
+            <Route path="routines/:routineId" element={<RoutinePage />} />
+            <Route path="routines/:routineId/edit" element={<EditRoutinePage />} />
+          </Route>
           <Route element={<ShellLayout legacy />}>
-            {/* /app becomes the dashboard in Phase 5 */}
-            <Route index element={<PickerPage />} />
-            <Route path="exercises" element={<PickerPage />} />
-            <Route path="exercises/:exerciseId" element={<SetupPage />} />
             <Route path="workout/setup/:exerciseId" element={<SetupPage />} />
             <Route path="workout/summary" element={<SummaryPage />} />
-            <Route path="routines" element={<RoutinesPage />} />
-            <Route path="routines/create" element={<NewRoutinePage />} />
-            <Route path="routines/:routineId" element={<EditRoutinePage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="body" element={<BodyPage />} />
           </Route>
