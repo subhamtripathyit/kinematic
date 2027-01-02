@@ -11,14 +11,14 @@ Design source: the Figma file [KINEMATIC 2.0 — Coaching experience](https://ww
 | 1 | Tailwind setup, design tokens, shared components | Done |
 | 2 | Routing, layouts, navigation | Done |
 | 3 | Landing page and public pages | Done |
-| 4 | Sign-in and onboarding screens | Not started |
+| 4 | Sign-in and onboarding screens | Done |
 | 5 | Dashboard and exercise library | Not started |
 | 6 | Workout experience | Not started |
 | 7 | History, body tracking, settings | Not started |
 | 8 | Responsive refinement and optimisation | Not started |
 | 9 | Testing and visual comparison | Not started |
 
-The public website is redesigned and open to everyone. The app under `/app` has real addresses and sits inside the new navigation shell, but its screens keep their old styling until their phase.
+The public website, sign-in and the onboarding preview are redesigned. The website is open to everyone. The app under `/app` has real addresses and sits inside the new navigation shell, but its screens keep their old styling until their phase.
 
 ## Routes
 
@@ -30,7 +30,11 @@ The table is in [`src/routes/AppRoutes.tsx`](../src/routes/AppRoutes.tsx).
 | `/exercises`, `/exercises/:exerciseId` | Exercise library and guides, from the exercise registry | Done |
 | `/workouts`, `/workouts/:workoutId` | The built-in routines, from `src/state/routines.ts` | Done |
 | `/how-it-works`, `/help`, `/privacy` | Explanation, help with FAQ, camera and data privacy | Done |
-| `/login` | The existing sign-in form; redirects to `/app` when already signed in or when Supabase is not configured | Phase 4 |
+| `/login` | Sign-in (real, invite-only); redirects to `/app` when already signed in or when Supabase is not configured | Done |
+| `/signup` | Account creation **preview**: fields are read-only and nothing is created; redirects to `/app` when signed in | Done |
+| `/onboarding/profile` | Setup **preview**: training level, height, weight, optional body fat | Done |
+| `/onboarding/experience` | Setup **preview**: how long you have trained, and the level it suggests | Done |
+| `/onboarding` | Setup **preview** completion; goes to `/onboarding/profile` until the profile is finished | Done |
 | `/app`, `/app/exercises` | Exercise picker | Phase 5 (`/app` becomes the dashboard) |
 | `/app/exercises/:exerciseId`, `/app/workout/setup/:exerciseId` | Setup screen with the form demo | Phases 5 and 6 |
 | `/app/workout/live` | Single workout or routine, including rest | Phase 6 |
@@ -90,8 +94,9 @@ The colours (except `warn` and `danger`), the type scale and the button spec (48
 | `src/components/navigation` | `Navbar`, `Sidebar`, `MobileNav`, `Brand`, `LanguageSwitch`, route lists in `items.ts` |
 | `src/components/exercise` | `ExerciseCard` (`auto`, `picture` and `row` variants), `ExercisePhoto` |
 | `src/components/public` | `TryLink`, `FeedPreview`, `FilterChips`, landing sections in `Sections` |
-| `src/hooks` | `useTheme` (saved under `kinematic.theme.v1`, dark by default), `usePageMeta` (title and description) |
-| `src/routes`, `src/layouts`, `src/pages` | Route table, guards and shared state; `PublicSite` and the app shell layouts; route pages (`pages/public` has one file per page) |
+| `src/components/account` | `AccountLayout` with `AccountTitle`, `PreviewNotice`, `AltLink` and `PrivacyNote` |
+| `src/hooks` | `useTheme` (saved under `kinematic.theme.v1`, dark by default), `usePageMeta` (title and description), `useSavedLang` (language as state), `useStartPath` (where "Get started" leads) |
+| `src/routes`, `src/layouts`, `src/pages` | Route table, guards and shared state; `PublicSite`, `AccountSite`, `OnboardingLayout` and the app shell layouts; route pages (`pages/public` and `pages/account` have one file per page) |
 
 ## How to use them
 
@@ -121,7 +126,8 @@ Every redesigned screen sits inside `ThemeRoot`, which applies the theme and a s
 - **Hindi headings** get normal letter spacing and a taller line (`tailwind.css`). The tight Latin values made Devanagari marks collide.
 - **Pages load on demand.** Every route is `lazy()` behind `LazyBoundary`. MediaPipe is only in the workout chunk.
 - **The installed app opens at `/app`** (`start_url` in the manifest), because `/` is now the website.
-- **"Get started" leads to `/app`,** which asks for sign-in when needed. There is no `/signup` yet.
+- **"Get started" leads to `/signup` for signed-out visitors,** as in Figma. Signed in, or with Supabase not configured, it leads into the app, since there is no account to make.
+- **`TextField` has two looks.** `stackedOnPhone` puts the label above an outlined box below 1024px (the phone sign-in frames); `trailing` holds a control such as Show/Hide.
 
 ## Public pages and Figma
 
@@ -135,6 +141,32 @@ Where the site differs from Figma on purpose:
 - **Additions:** a language switch in the header and menu, and a footer with the theme switch on inner pages.
 - **Photos** are from `public/training.webp`, not the Figma shots.
 
+## Sign-in and onboarding
+
+Frames, by node id. Desktop (dark): log in 4-476, create account 4-513, training profile 4-550. Phone: create account 3-329, welcome back 3-345, training profile 3-361, training level 3-381.
+
+**Sign-in is real and unchanged:** the same `signInWithPassword` call, trimmed email, error messages, autofill hints, show/hide password, language switch and return to the page asked for. There is no forced password change in the app: `supabase/schema.sql` has a `must_change_password` flag and `mark_password_changed()`, but no screen reads or calls them, before this phase or after.
+
+**Signup and onboarding are previews** until the backend is ready:
+
+- Nothing is created, sent or saved. The signup fields are read-only and not in a form.
+- Onboarding answers live in React state in `OnboardingLayout`. Moving between the three screens keeps them; leaving or reloading forgets them. They are never put in the address, navigation state or storage.
+- The chosen level is **not** written to `routineLevel`; the app still asks on the Routines page.
+- The six levels, their names, experience bands and effects come from `src/engine/exercises/levels.ts`. The recommended level is the band the visitor picks.
+- Height (100–250 cm) and weight (25–350 kg) use the limits in `src/state/body.ts`. Body fat may be empty, otherwise above 0 and below 100.
+
+To connect them later: replace the read-only fields with a real form in `SignupPage`, save `Answers` where `ProfilePage` finishes, and remove the preview notices.
+
+Where these screens differ from Figma:
+
+- **Preview notices** on signup and onboarding, and the button "Preview the setup steps" instead of "Create account". The login link to signup reads "Preview account setup".
+- **Login** keeps the invite-only sentence, the "ask your gym or trainer" hint and a privacy link. The "terms of use" line is left out because there are no terms.
+- **Profile** starts with no level chosen (Figma shows 2 of 6), and drops "You can edit your profile later in Settings" because Settings has no profile.
+- **Training level** asks the experience question, shows each band, names every level and adds a recommendation panel.
+- **Completion** (`/onboarding`) has no Figma frame; it is our own.
+- **Additions:** language and theme switches under each form. Units are cm and kg only, as in Figma.
+- The photo is the website's labelled "Example", not the Figma shot, and is hidden below 1024px as in the phone frames.
+
 ## Known gaps
 
 - Dashboard, workout and chart components are not built.
@@ -146,7 +178,7 @@ Where the site differs from Figma on purpose:
 - At 320px wide, the countdown choices on the setup screen run past the edge. The screen has the same width and padding as before this phase.
 - The live camera and pose detection have not been tried since the routing change; only a stand-in video feed.
 - The entry file is still about 675 kB (195 kB gzipped), over Vite's 500 kB warning. Trimming it is Phase 8.
-- `/login` still has the old look, and "Log in" on the website leads to it.
+- Sign-in has not been tried with real credentials since the restyle, so the wrong-password and offline messages were not seen on screen. The code that sets them is unchanged.
 - `src/design/` and `src/Trainer.tsx` are an earlier, unconnected mock-up with sample data. `/train` and `/demo` do not exist as routes. Delete them once the new screens replace them.
 - `dist/` is tracked in git, and `npm run build` rewrites it. To undo that after a check build: `git restore dist`, then `git clean -fd dist`.
 

@@ -5,12 +5,14 @@ import { PageHeader } from '../../components/layout/PageHeader';
 import { FilterChips, useGroup } from '../../components/public/FilterChips';
 import { ButtonLink } from '../../components/ui/Button';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import { useStartPath } from '../../hooks/useStartPath';
 import { t } from '../../i18n';
 import { BUILT_IN_ROUTINES } from '../../state/routines';
 import { ROUTINE_GROUPS, routineInGroup, routinePhoto } from './catalog';
 
 export default function WorkoutsPage() {
   const [group, setGroup] = useGroup(ROUTINE_GROUPS);
+  const startPath = useStartPath('/app/routines');
   usePageMeta(t('Workouts'), t('Ready-made bodyweight and gym routines with sets, reps and rest, adjusted to six training levels.'));
 
   return (
@@ -24,7 +26,7 @@ export default function WorkoutsPage() {
           </li>
         ))}
       </ul>
-      <ButtonLink to="/app/routines" size="lg" className="w-full sm:w-auto">
+      <ButtonLink to={startPath} size="lg" className="w-full sm:w-auto">
         {t('Get started')}
       </ButtonLink>
     </PageContainer>

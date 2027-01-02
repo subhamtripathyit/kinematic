@@ -1,11 +1,13 @@
 /** The route table. Each page is loaded on demand, so public pages never pull in the pose model code. */
 import { lazy, useEffect, type ComponentType } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import { AccountSite } from '../layouts/AccountSite';
+import { OnboardingLayout } from '../layouts/OnboardingLayout';
 import { PublicSite } from '../layouts/PublicSite';
 import { FocusLayout, ShellLayout } from '../layouts/ShellLayout';
 import { NotFound, PublicNotFound } from '../pages/NotFoundPage';
 import { AppStateProvider } from './AppState';
-import { LoginRoute, RequireAuth } from './guards';
+import { GuestsOnly, LoginRoute, RequireAuth } from './guards';
 import { LIVE_PATH } from './leaving';
 
 /** lazy() for a module that exports its pages by name. */
@@ -20,6 +22,11 @@ const WorkoutDetailPage = lazy(() => import('../pages/public/WorkoutDetailPage')
 const HowItWorksPage = lazy(() => import('../pages/public/HowItWorksPage'));
 const HelpPage = lazy(() => import('../pages/public/HelpPage'));
 const PrivacyPage = lazy(() => import('../pages/public/PrivacyPage'));
+
+const SignupPage = lazy(() => import('../pages/account/SignupPage'));
+const ProfilePage = lazy(() => import('../pages/account/ProfilePage'));
+const ExperiencePage = lazy(() => import('../pages/account/ExperiencePage'));
+const CompletePage = lazy(() => import('../pages/account/CompletePage'));
 
 const exercisePages = () => import('../pages/app/ExercisePages');
 const progressPages = () => import('../pages/app/ProgressPages');
@@ -61,7 +68,23 @@ export function AppRoutes() {
           <Route path="/help" element={<HelpPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
         </Route>
-        <Route path="/login" element={<LoginRoute />} />
+        <Route element={<AccountSite />}>
+          <Route path="/login" element={<LoginRoute />} />
+          <Route
+            path="/signup"
+            element={
+              <GuestsOnly>
+                <SignupPage />
+              </GuestsOnly>
+            }
+          />
+          {/* the answers live in this layout, so they last across the three screens and no longer */}
+          <Route element={<OnboardingLayout />}>
+            <Route path="/onboarding" element={<CompletePage />} />
+            <Route path="/onboarding/profile" element={<ProfilePage />} />
+            <Route path="/onboarding/experience" element={<ExperiencePage />} />
+          </Route>
+        </Route>
 
         <Route
           path="/app"

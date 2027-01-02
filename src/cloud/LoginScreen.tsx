@@ -1,9 +1,12 @@
 /** Renders the invite-only sign-in form and handles authentication errors. */
 import { useState, type FormEvent } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { LANGS, getLang, setLang, t, type Lang } from '../i18n';
-import { loadSettings, saveSettings } from '../state/settings';
-import styles from './LoginScreen.module.css';
+import { AccountLayout, AccountTitle, AltLink, PrivacyNote } from '../components/account/AccountLayout';
+import { Button } from '../components/ui/Button';
+import { TextField } from '../components/ui/TextField';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { useSavedLang } from '../hooks/useSavedLang';
+import { t } from '../i18n';
 
 /** Show the account form, including progress and any authentication errors. */
 export function LoginScreen({ client }: { client: SupabaseClient }) {
@@ -12,14 +15,8 @@ export function LoginScreen({ client }: { client: SupabaseClient }) {
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [lang, setLangState] = useState<Lang>(getLang());
-
-  // Change the language used by the login form.
-  const switchLang = (l: Lang) => {
-    setLang(l);
-    saveSettings({ ...loadSettings(), language: l });
-    setLangState(l);
-  };
+  const [lang, switchLang] = useSavedLang();
+  usePageMeta(t('Log in'), t('Sign in to continue training.'));
 
   // Send the selected account action to Supabase and show the result.
   const submit = async (e: FormEvent) => {
@@ -37,81 +34,64 @@ export function LoginScreen({ client }: { client: SupabaseClient }) {
   };
 
   return (
-    <div className={styles.page}>
-      <div className={styles.langSwitch} role="radiogroup" aria-label="Language">
-        {LANGS.map((l) => (
-          <button
-            key={l.id}
-            type="button"
-            role="radio"
-            aria-checked={lang === l.id}
-            className={lang === l.id ? styles.langActive : ''}
-            onClick={() => switchLang(l.id)}
-          >
-            {l.id === 'en' ? 'EN' : 'हिं'}
-          </button>
-        ))}
-      </div>
+    <AccountLayout back="/" lang={lang} onLang={switchLang}>
+      <AccountTitle>
+        <span className="lg:hidden">{t('Welcome back')}</span>
+        <span className="max-lg:hidden">{t('Log in')}</span>
+      </AccountTitle>
+      <p className="mt-4 text-base text-dim">{t('Kinematic is invite-only. Sign in with the email and password you were given.')}</p>
 
-      <form className={styles.card} onSubmit={submit}>
-        <div className={styles.brand}>
-          <img className={styles.logo} src="/icon-192.png" alt="" />
-          <h1 className={styles.title}>{t('Kinematic')}</h1>
-          <p className={styles.tagline}>{t('Your AI form coach')}</p>
-        </div>
-
-        <p className={styles.sub}>{t('Kinematic is invite-only. Sign in with the email and password you were given.')}</p>
-
-        <label className={styles.field}>
-          <span>{t('Email')}</span>
-          <input
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            enterKeyHint="next"
-            placeholder="you@example.com"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </label>
-        <label className={styles.field}>
-          <span>{t('Password')}</span>
-          <div className={styles.passwordWrap}>
-            <input
-              type={showPassword ? 'text' : 'password'}
-              autoComplete="current-password"
-              enterKeyHint="go"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+      <form className="mt-10 grid gap-6 lg:mt-8 lg:gap-3" onSubmit={submit}>
+        <TextField
+          stackedOnPhone
+          label={t('Email address')}
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          enterKeyHint="next"
+          placeholder="name@example.com"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <TextField
+          stackedOnPhone
+          label={t('Password')}
+          type={showPassword ? 'text' : 'password'}
+          autoComplete="current-password"
+          enterKeyHint="go"
+          placeholder="••••••••••••"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          trailing={
             <button
               type="button"
-              className={styles.showBtn}
+              className="min-h-11 rounded-control px-3 text-caption font-bold text-accent"
               onClick={() => setShowPassword((s) => !s)}
               aria-pressed={showPassword}
             >
               {showPassword ? t('Hide') : t('Show')}
             </button>
-          </div>
-        </label>
+          }
+        />
 
         {error && (
-          <p className={styles.error} role="alert">
+          <p className="rounded-control border border-danger px-4 py-3 text-sm text-danger" role="alert">
             {error}
           </p>
         )}
 
-        <button className={styles.submit} type="submit" disabled={busy}>
-          {busy ? t('Signing in…') : t('Sign in')}
-        </button>
-        <p className={styles.hint}>{t("Don't have a login? Ask your gym or trainer.")}</p>
+        <Button type="submit" block className="mt-6 max-lg:min-h-13.5 lg:mt-9" disabled={busy}>
+          {busy ? t('Signing in…') : t('Log in')}
+        </Button>
       </form>
 
-      <p className={styles.privacy}>{t('Your camera video never leaves your phone.')}</p>
-    </div>
+      <AltLink to="/signup">{t('Preview account setup')}</AltLink>
+      <p className="mt-6 text-sm text-dim lg:mt-2">{t("Don't have a login? Ask your gym or trainer.")}</p>
+      <PrivacyNote>{t('Your camera video never leaves your phone.')}</PrivacyNote>
+    </AccountLayout>
   );
 }

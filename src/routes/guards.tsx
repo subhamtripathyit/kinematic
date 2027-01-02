@@ -1,15 +1,24 @@
-/** Sign-in guard for /app and the /login route. Both do nothing special when Supabase is not configured. */
-import type { ReactNode } from 'react';
+/** Sign-in guard for /app, and the rules for /login and /signup. */
+import { lazy, type ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../cloud/AuthGate';
-import { LoginScreen } from '../cloud/LoginScreen';
 import { supabase } from '../cloud/supabase';
-import { setLang, t } from '../i18n';
+import { ThemeRoot } from '../components/layout/ThemeRoot';
+import { LoadingState } from '../components/ui/Loading';
+import { setLang } from '../i18n';
 import { loadSettings } from '../state/settings';
+
+const LoginScreen = lazy(() => import('../cloud/LoginScreen').then((module) => ({ default: module.LoginScreen })));
 
 function Checking() {
   setLang(loadSettings().language);
-  return <div className="authLoading">{t('Loading…')}</div>;
+  return (
+    <ThemeRoot>
+      <div className="grid min-h-dvh place-items-center">
+        <LoadingState />
+      </div>
+    </ThemeRoot>
+  );
 }
 
 export function RequireAuth({ children }: { children: ReactNode }) {
@@ -31,6 +40,13 @@ export function LoginRoute() {
   const { state } = useLocation();
   if (status === 'loading') return <Checking />;
   if (status !== 'out' || !supabase) return <Navigate to={returnPath(state)} replace />;
-  setLang(loadSettings().language);
   return <LoginScreen client={supabase} />;
+}
+
+/** For screens that make no sense once signed in, such as the signup preview. */
+export function GuestsOnly({ children }: { children: ReactNode }) {
+  const { status } = useAuth();
+  if (status === 'loading') return <Checking />;
+  if (status === 'in') return <Navigate to="/app" replace />;
+  return <>{children}</>;
 }
