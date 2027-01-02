@@ -16,16 +16,17 @@ body {
   line-height: 1.5;
 }
 
-h1,
-h2,
-h3,
-p {
+/* Not applied inside the redesigned UI (.kin): unlayered rules would beat its Tailwind classes. */
+h1:where(:not(.kin *)),
+h2:where(:not(.kin *)),
+h3:where(:not(.kin *)),
+p:where(:not(.kin *)) {
   margin: 0;
 }
 
-button,
-input,
-select {
+button:where(:not(.kin *)),
+input:where(:not(.kin *)),
+select:where(:not(.kin *)) {
   font: inherit;
 }
 

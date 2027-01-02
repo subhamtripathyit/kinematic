@@ -1,7 +1,8 @@
-/** Configures Vite and the React plugin for Kinematic. */
+/** Configures Vite with the React and Tailwind plugins for Kinematic. */
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
 });

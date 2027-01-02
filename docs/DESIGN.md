@@ -1,6 +1,8 @@
 # Kinematic design system
 
-This document describes the styling of the app as it is today. It is the reference for changing the look: edit the tokens first, then the shared rules, then individual screens.
+This document describes the styling of the screens the app shows today. It is the reference for changing their look: edit the tokens first, then the shared rules, then individual screens.
+
+A redesign built with Tailwind is in progress alongside it, with its own tokens and components. See [REDESIGN.md](REDESIGN.md). Write new screens there; this document goes away once every screen has moved.
 
 ## 1. Where styles live
 
@@ -10,6 +12,7 @@ This document describes the styling of the app as it is today. It is the referen
 | `src/styles/global.css` | Global resets, shared buttons (`.btn-primary`, `.btn-secondary`), print styles, safe-area padding. |
 | `src/**/*.module.css` | Per-component / per-screen styles. Each component imports its own module, so class names never clash. |
 | `src/App.module.css` | App shell: top bar, navigation, language switch. |
+| `src/styles/tailwind.css` | Tailwind theme and tokens for the redesigned UI only (inside `.kin`). |
 
 Rule of thumb: if a value is used on more than one screen, it belongs in `variables.css` or `global.css`, not copied into a module file.
 
@@ -48,10 +51,11 @@ Feedback colours map to the `FeedbackLevel` type: `good`, `warn`, `info`.
 
 ### Typography
 
-- Font: `--font` (system UI stack: system-ui, Segoe UI, Roboto, sans-serif). No web fonts are loaded.
+- Font: `--font` (system UI stack: system-ui, Segoe UI, Roboto, sans-serif). These screens use no web font; Inter is bundled for the redesigned UI only.
 - Base line height: `1.5`, set in `global.css`.
 - Buttons and inputs inherit the font (`font: inherit`).
 - Headings `h1`, `h2`, `h3` and paragraphs have zero margin by default; add spacing with `gap` on the parent.
+- The heading, paragraph and form-control rules in `global.css` do not apply inside `.kin` (the redesigned UI).
 - Inputs on the login screen use `16px` so iPhones do not zoom on focus.
 
 ## 3. Breakpoints
