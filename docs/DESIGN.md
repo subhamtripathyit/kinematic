@@ -63,10 +63,9 @@ The app is mobile-first in spirit but uses `max-width` queries in practice:
 
 | Breakpoint | Where it is used | Effect |
 |---|---|---|
-| `600px` | `variables.css` and most screen modules (Picker, History, Summary, Routines, Routine runner, Workout, Body) | Tighter spacing tokens and single-column layouts |
+| `600px` | `variables.css` and most screen modules (History, Summary, Routine runner, Workout, Body) | Tighter spacing tokens and single-column layouts |
 | `560px` | Form demo | Stacked demo layout |
 | `520px` | Setup screen, Body screen | Compact form layout |
-| `640px` | Routine editor | Stacked editor fields |
 | `900px` | Workout screen | Camera and tips stack above the controls |
 
 Other rules:
@@ -88,7 +87,7 @@ A row of options where one is active. Used for camera choice, start mode, countd
 - Active option: `--surface-2` or `--primary` (units). These use `!important` to beat the base button style; keep this exception if you change them.
 
 ### Cards and panels
-- Most screens define their own `.card` in their module file (11 modules). They are similar, usually `--surface` background, `1px` `--border`, `--radius`, but the padding and widths differ.
+- Most screens define their own `.card` in their module file (several modules). They are similar, usually `--surface` background, `1px` `--border`, `--radius`, but the padding and widths differ.
 - A shared card class would make a redesign easier. This is listed in the cleanup items.
 - `Body.module.css` defines `.card` twice (see section 7).
 

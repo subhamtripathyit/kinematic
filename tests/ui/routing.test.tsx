@@ -114,12 +114,14 @@ describe('public addresses', () => {
 
 describe('app addresses', () => {
   it.each([
-    ['/app', 'Choose an exercise'],
-    ['/app/exercises', 'Choose an exercise'],
-    ['/app/exercises/squat', 'Sets &amp; reps'],
+    ['/app', 'Training this week'],
+    ['/app/exercises', 'Quick start'],
+    ['/app/exercises/map', 'Muscle map'],
+    ['/app/exercises/squat', 'Set up workout'],
     ['/app/workout/setup/squat', 'Sets &amp; reps'],
-    ['/app/routines', 'New routine'],
-    ['/app/routines/create', 'New routine'],
+    ['/app/routines', 'Create a routine'],
+    ['/app/routines/create', 'Build a routine'],
+    ['/app/routines/builtin-leg-day', 'Start workout'],
     ['/app/history', 'History'],
     ['/app/body', 'Body'],
     ['/app/settings', 'Appearance'],
@@ -131,8 +133,32 @@ describe('app addresses', () => {
   });
 
   it('keeps the old styling only around screens that are not redesigned', async () => {
-    expect(await at('/app/routines')).toContain('class="legacy"');
-    expect(await at('/app/settings')).not.toContain('class="legacy"');
+    expect(await at('/app/history')).toContain('class="legacy"');
+    for (const path of ['/app', '/app/exercises', '/app/routines', '/app/settings']) {
+      expect(await at(path)).not.toContain('class="legacy"');
+    }
+  });
+
+  it('shows an empty dashboard before the first workout, without made-up numbers', async () => {
+    const html = await at('/app');
+    expect(html).toContain('No workouts yet');
+    expect(html).not.toContain('Train again');
+    expect(html).toContain('0 of 3 days');
+  });
+
+  it('filters the library by the address and offers a quick start', async () => {
+    const legs = await at('/app/exercises?muscle=legs');
+    expect(legs).toContain('href="/app/exercises/squat"');
+    expect(legs).not.toContain('href="/app/exercises/pushup"');
+    expect(legs).toContain('href="/app/workout/setup/squat"');
+  });
+
+  it('has Hindi for everything the redesigned app screens say', async () => {
+    translated.clear();
+    for (const path of ['/app', '/app/exercises', '/app/exercises/map', '/app/exercises/plank', '/app/routines', '/app/routines/builtin-push-gym', '/app/routines/create']) {
+      await at(path);
+    }
+    expect([...translated].filter((key) => key && !(key in HI))).toEqual([]);
   });
 
   it.each([
@@ -140,11 +166,12 @@ describe('app addresses', () => {
     [SUMMARY_PATH, '/app/history'],
     ['/app/workout/rest', LIVE_PATH],
     ['/app/routines/deleted-routine', '/app/routines'],
+    ['/app/routines/builtin-leg-day/edit', '/app/routines'],
   ])('%s without the data it needs goes to %s', async (path, target) => {
     expect(await at(path)).toContain(`data-redirect="${target}"`);
   });
 
-  it.each(['/app/workout/setup/nonsense', '/app/nonsense', '/nonsense'])('%s is reported as not found', async (path) => {
+  it.each(['/app/workout/setup/nonsense', '/app/exercises/nonsense', '/app/nonsense', '/nonsense'])('%s is reported as not found', async (path) => {
     expect(await at(path)).toContain('Page not found');
   });
 });

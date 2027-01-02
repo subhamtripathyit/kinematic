@@ -25,7 +25,7 @@ export const groupLabel = (group: Group) => t(LABELS[group]);
 /** The group named in the address, or "all" for anything unknown. */
 export const toGroup = (value: string | null, allowed: Group[]): Group => allowed.find((g) => g === value) ?? 'all';
 
-const UPPER = ['chest', 'back', 'shoulders', 'arms'];
+export const UPPER: string[] = ['chest', 'back', 'shoulders', 'arms'];
 
 export function inGroup(exercise: ExerciseDefinition, group: Group): boolean {
   if (group === 'all') return true;
